@@ -7,6 +7,7 @@ var gecen := 0
 var kalan := 0
 var _ad := ""
 var bosaltma_haric: Node = null
+var guvenlik_bosalt := false
 
 
 func dogru(kosul: bool, ne: String) -> void:
@@ -28,7 +29,7 @@ func kareler(n: int) -> void:
 
 
 func saniye(s: float) -> void:
-	await get_tree().create_timer(s, false, true).timeout
+	await get_tree().create_timer(s, true, true).timeout
 
 
 func bas(eylem: String, sure := 2) -> void:
@@ -102,6 +103,11 @@ func bosalt(p: Vector3, haric: Node = null) -> void:
 			(k as Musteri).sure = 25.0
 			(k as Musteri).dur()
 			(k as Musteri).global_position = Vector3(19 + randf(), 0, -8 + randf_range(-3, 3))
+		elif k is Guvenlik and k != haric and guvenlik_bosalt and (k as Guvenlik).global_position.distance_to(p) < 4.5:
+			(k as Guvenlik).dur()
+			(k as Guvenlik).isi = Guvenlik.Is.OYALAN
+			(k as Guvenlik).sure = 30.0
+			(k as Guvenlik).global_position = Vector3(19, 0, -11)
 		elif k is Calisan and k != haric and (k as Calisan).gorev == "gorevli" and (k as Calisan).global_position.distance_to(p) < 4.5:
 			(k as Calisan).dur()
 			(k as Calisan).global_position = Vector3(19, 0, -12)

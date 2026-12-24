@@ -69,6 +69,7 @@ func dusun(dt: float) -> void:
 			if gordu and Durum.suphe >= float(Veri.denge["suphe_izle"]):
 				isi = Is.IZLE
 				soyle(Veri.soz("guvenlik_izle"))
+				duygu("dots3")
 		Is.BAK, Is.ARA:
 			if vardi():
 				rotation.y += dt * 1.6
@@ -136,6 +137,7 @@ func kovala() -> void:
 	isi = Is.KOVALA
 	kayip = 0.0
 	soyle(Veri.soz("guvenlik_kovala"))
+	duygu("exclamations", 3.0)
 	Ses.cal("telsiz", global_position, 4.0)
 
 

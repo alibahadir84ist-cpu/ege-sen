@@ -74,10 +74,11 @@ func _korkut(k: Kisi) -> void:
 	var p := k.global_position
 	var arkadan := k.ileri().dot((s.ege.global_position - p).normalized()) < 0.25
 	Efekt.yazi(s.ege.global_position + Vector3.UP * 2.0, "BÖÖ!", Color("ffd23f"))
-	Ses.cal("question_002", p, 4.0, 1.4)
 	if not arkadan:
 		k.soyle("Seni gördüm, korkmadım.")
 		return
+	Ses.cal("ciglik", p, 3.0, 1.0 if k.boy > 0.8 else 1.35)
+	k.duygu("drops")
 	k.soyle(Veri.soz("korku"))
 	k.oyna("jump")
 	k.velocity = Vector3.ZERO

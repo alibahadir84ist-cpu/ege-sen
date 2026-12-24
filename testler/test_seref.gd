@@ -3,6 +3,7 @@ extends TestTemel
 
 
 func _ready() -> void:
+	guvenlik_bosalt = true
 	await yeni()
 	await yalniz()
 	await calistir([["M41 M42 M50 cebe atma", cebe], ["M43 M44 etiket sökme", etiket_sok], ["M46 yeme ve muz kabuğu", ye], ["M47 kasadan para", kasa_para], ["M48 arakla", arakla], ["M49 depo malı", depo],
@@ -278,6 +279,7 @@ func rusvet() -> void:   # M87
 	g.isi = Guvenlik.Is.OYALAN
 	g.sure = 60
 	g.dur()
+	bosaltma_haric = g
 	g.global_position = Vector3(0, 0, 6.6)
 	await birak("egil")
 	await karsisina(g.global_position + Vector3.UP * 1.2, 1.4, Vector3(0, 0, -1))
@@ -462,8 +464,11 @@ func odeme() -> void:   # M123 M128
 
 func bant() -> void:   # M125 M129
 	var m := await _musteri(Musteri.Is.SIRADA)
+	m.kuyruktan_cik()
 	m.kasa = o.market.kasalar[0]
-	o.market.kasalar[0].kuyruk.append(m)
+	m.kasa.kuyruk.append(m)
+	m.isi = Musteri.Is.SIRADA
+	m.dur()
 	m.global_position = m.kasa.sira_yeri(m.kasa.sirada(m))
 	await karsisina(m.global_position + Vector3.UP * 1.2, 1.4, Vector3(-1, 0, 0))
 	dogru(await menuden("banda_sok"), "banda sokuşturma")

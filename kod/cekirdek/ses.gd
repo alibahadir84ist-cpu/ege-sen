@@ -1,6 +1,15 @@
 extends Node
 ## Ses ve müzik. Ses dosyası adıyla çalınır: Ses.cal("kasa_bip")
 
+## İstenen ad yerine çalınacak gerçek kayıtlar. Birden fazlaysa rastgele seçilir.
+const GERCEK := {
+	"kedi_miyav": ["g_miyav_1", "g_miyav_2", "g_miyav_3"], "kedi_mir": ["g_mir"], "chop": ["g_kitir_1", "g_kitir_2", "g_kitir_3", "g_kitir_4", "g_kitir_5"],
+	"cips_patlama": ["g_kitir_6", "g_kitir_7", "g_plop_1"], "kapi_ding_dong": ["g_kapi_zili"], "ayip": ["g_ayip_1", "g_ayip_2", "g_ayip_3", "g_ayip_4"],
+	"ciglik": ["g_ciglik_1", "g_ciglik_2", "g_ciglik_3", "g_ciglik_4"], "sifon": ["g_sifon_1", "g_sifon_2"], "kalabalik_ooo": ["g_kalabalik_ooo"],
+	"glass_001": ["g_cam_1", "g_cam_kirik_1"], "glass_002": ["g_cam_kirik_2"], "glass_003": ["g_cam_kirik_3"], "glass_004": ["g_cam_kirik_4"], "glass_005": ["g_cam_kirik_5"], "glass_006": ["g_cam_kirik_3"],
+	"metalPot1": ["g_metal_dusme_1", "g_metal_dusme_2"], "metalPot2": ["g_metal_dusme_3", "g_metal_dusme_4"], "metalPot3": ["g_metal_dusme_2"], "drop_003": ["g_dusme_1", "g_dusme_2", "g_dusme_4"],
+	"firin_zili": ["g_zil_1"], "doorClose_1": ["g_dolap_kapagi_1"], "doorOpen_2": ["g_dolap_kapagi_2"], "cloth2": ["g_kagit_1", "g_kagit_2", "g_kagit_3"], "drop_002": ["g_plop_1", "g_plop_2"], "kayma": ["g_yay_1", "g_yay_2"],
+}
 const MUZIKLER := ["market_1", "market_2", "market_3"]
 var _havuz: Array[AudioStreamPlayer] = []
 var _havuz3: Array[AudioStreamPlayer3D] = []
@@ -50,7 +59,7 @@ func akis(ad: String) -> AudioStream:
 
 
 func cal(ad: String, konum: Variant = null, db := 0.0, perde := 1.0) -> void:
-	var s := akis(ad)
+	var s := akis((GERCEK[ad] as Array).pick_random() if GERCEK.has(ad) else ad)
 	if s == null:
 		return
 	son_calinan = ad
@@ -74,7 +83,10 @@ func cal(ad: String, konum: Variant = null, db := 0.0, perde := 1.0) -> void:
 func dongu(ad: String, ata: Node3D, db := -8.0, menzil := 9.0) -> AudioStreamPlayer3D:
 	var p := AudioStreamPlayer3D.new()
 	var s := akis(ad)
-	if s is AudioStreamWAV:
+	if s is AudioStreamOggVorbis:
+		s = s.duplicate()
+		(s as AudioStreamOggVorbis).loop = true
+	elif s is AudioStreamWAV:
 		s = s.duplicate()
 		(s as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
 		(s as AudioStreamWAV).loop_end = int(s.get_length() * (s as AudioStreamWAV).mix_rate)

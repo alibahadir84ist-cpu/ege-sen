@@ -13,7 +13,8 @@ var itibar_yazi: Label
 var puan_yazi: Label
 var para_yazi: Label
 var cep_yazi: Label
-var ipucu: Label
+var ipucu: HBoxContainer
+var _ipucu_metin := ""
 var alt_yazi: Label
 var anons_yazi: Label
 var anons_kutu: PanelContainer
@@ -82,7 +83,7 @@ func _ust() -> void:
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(h)
 	goz = Arac.yazi(h, "", 15)
-	goz.custom_minimum_size.x = 118
+	goz.custom_minimum_size.x = 138
 	suphe_bar = Arac.bar(h, Arac.KIRMIZI, Vector2(330, 10))
 	suphe_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
@@ -124,9 +125,8 @@ func _sag() -> void:
 func _orta() -> void:
 	nisan = Arac.yazi(_kok, "•", 26, Color.WHITE, 6)
 	_yer(nisan, 0.5, 0.5)
-	ipucu = Arac.yazi(_kok, "", 20, Color.WHITE, 8)
-	ipucu.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_yer(ipucu, 0.5, 0.5, 0, 62)
+	ipucu = Arac.tuslar(_kok, "", 21)
+	_yer(ipucu, 0.5, 0.5, 0, 78)
 	kart = Arac.panel(_kok, Color(1, 0.97, 0.9, 0.95), 16, Arac.SARI)
 	_yer(kart, 0.5, 0.5, -330, 0)
 	kart_yazi = Arac.yazi(kart, "", 18, Color("23262e"))
@@ -145,9 +145,10 @@ func _alt() -> void:
 	alt_yazi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	alt_yazi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	alt_yazi.custom_minimum_size.x = 820
-	_yer(alt_yazi, 0.5, 1, 0, -64)
-	var t := Arac.yazi(_kok, "E İncele   G Cebe at   Z Şerefsizlik   X Dağıt   B Boya   J Defter   L Cep ve liste   Esc Menü", 14, Color(1, 1, 1, 0.75), 5)
-	_yer(t, 0.5, 1, 0, -14)
+	_yer(alt_yazi, 0.5, 1, 0, -58)
+	var t := Arac.tuslar(_kok, "E: İncele   G: Cebe at   Z: Şerefsizlik   X: Dağıt   B: Boya   J: Defter   L: Cep ve liste   H: İpucu", 15)
+	t.modulate.a = 0.85
+	_yer(t, 0.5, 1, 0, -10)
 	anons_kutu = Arac.panel(_kok, Color(0.91, 0.25, 0.23, 0.94), 12)
 	_yer(anons_kutu, 0.5, 0, 0, 112)
 	anons_yazi = Arac.yazi(anons_kutu, "", 20)
@@ -160,7 +161,7 @@ func yenile() -> void:
 	para_yazi.text = Veri.tl(Durum.para)
 	var s := "Cep: %d/%d   Ganimet: %s" % [Durum.cep_dolu_yer(), int(Veri.denge["cep_yeri"]), Veri.tl(Durum.ganimet())]
 	if Durum.etiketli_var():
-		s += "\n⚠ Cepte alarm etiketi var (T: sök)"
+		s += "\nCepte alarm etiketi var! (T: sök)"
 	if not Durum.sepet.is_empty():
 		s += "\nSepet: %d ürün, %s" % [Durum.sepet.size(), Veri.tl(Durum.sepet_toplami())]
 	if Durum.zarar > 0:
@@ -179,7 +180,7 @@ func _process(dt: float) -> void:
 	suphe_bar.value = Durum.suphe
 	enerji.value = ege.enerji * 100 if ege else 100.0
 	var k := Suc.goruluyor
-	goz.text = "Saklandın" if Suc.saklaniyor else ("👁 GÖRÜLÜYORSUN" if k else "Kimse bakmıyor")
+	goz.text = "Saklandın" if Suc.saklaniyor else ("● GÖRÜLÜYORSUN" if k else "Kimse bakmıyor")
 	goz.add_theme_color_override("font_color", Arac.KIRMIZI if k else Arac.YESIL)
 	if _mesaj_sure > 0.0:
 		_mesaj_sure -= dt
@@ -198,15 +199,28 @@ func _ipucu_yenile() -> void:
 		var u := ege.incelenen
 		kart_yazi.text = "%s\n%s  ·  %s\n\n%s\n\n%s" % [u.bilgi["ad"], Veri.tl(Durum.fiyat(u.id)), u.bilgi["miktar"], u.bilgi["aciklama"],
 			"✔ Bakıldı" if Durum.bakilan.has(u.id) else "Bakılıyor... %d%%" % mini(99, int(ege.bakma / float(Veri.denge["bakma_suresi"]) * 100))]
-		ipucu.text = "\n\n\n\nE: Rafa koy   F: Sepete   G: Cebe   R: Ye   Boşluk: Eline al   Sol tık: Fırlat   Z: Şerefsizlik"
+		_ipucu_yaz("E: Rafa koy   F: Sepete   G: Cebe   R: Ye   Boşluk: Eline al   Sol tık: Fırlat   Z: Şerefsizlik", true)
 	elif ege.dolapta:
-		ipucu.text = "E: Dolaptan çık"
+		_ipucu_yaz("E: Dolaptan çık")
 	elif ege.tasinan:
-		ipucu.text = "Elinde %s   ·   E: Bırak   Sol tık: Fırlat" % ege.tasinan.bilgi["ad"]
+		_ipucu_yaz("Elinde %s   E: Bırak   Sol tık: Fırlat" % ege.tasinan.bilgi["ad"])
 	else:
-		ipucu.text = ege.hedef_yazisi()
+		_ipucu_yaz(ege.hedef_yazisi())
 	if menu.visible and (not is_instance_valid(menu_hedef) or seref.hedef() != menu_hedef):
 		menu_kapat()
+
+
+func _ipucu_yaz(t: String, asagi := false) -> void:
+	if t == _ipucu_metin:
+		return
+	_ipucu_metin = t
+	ipucu.offset_top = 300.0 if asagi else 78.0
+	ipucu.offset_bottom = ipucu.offset_top
+	if asagi:   # inceleme ipuçları altta, menünün yolundan uzakta dursun
+		_yer(ipucu, 0.5, 1, 0, -112)
+	else:
+		_yer(ipucu, 0.5, 0.5, 0, 78)
+	Arac.tus_doldur(ipucu, t, 21)
 
 
 func mesaj(t: String, renk := Color.WHITE) -> void:
@@ -217,7 +231,7 @@ func mesaj(t: String, renk := Color.WHITE) -> void:
 
 
 func _anons(t: String) -> void:
-	anons_yazi.text = "📢  " + t
+	anons_yazi.text = "ANONS:  " + t
 	anons_kutu.visible = true
 	_anons_sure = 6.0
 

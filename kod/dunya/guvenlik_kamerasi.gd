@@ -9,7 +9,7 @@ var kor := false
 var _t := 0.0
 var _bas: Node3D
 var _lens: MeshInstance3D
-var _koni: MeshInstance3D
+var _koni: SpotLight3D   ## baktığı yeri yerde kırmızı gösterir
 var merkez_aci := 0.0
 
 
@@ -48,22 +48,15 @@ func _ready() -> void:
 	_lens.mesh = l
 	_lens.position.z = 0.22
 	_bas.add_child(_lens)
-	_koni = MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 0.05
-	c.bottom_radius = 1.9
-	c.height = 5.2
-	c.radial_segments = 20
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(1, 0.35, 0.25, 0.028)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	c.material = m
-	_koni.mesh = c
-	_koni.rotation_degrees.x = -90
-	_koni.position.z = 2.7
-	_koni.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_koni = SpotLight3D.new()
+	_koni.rotation_degrees.y = 180
+	_koni.spot_range = 9.5
+	_koni.spot_angle = 24.0
+	_koni.spot_angle_attenuation = 0.35
+	_koni.spot_attenuation = 0.4
+	_koni.light_color = Color("ff3b2f")
+	_koni.light_energy = 2.6
+	_koni.light_specular = 0.0
 	_bas.add_child(_koni)
 	_bas.rotation.x = deg_to_rad(32)
 

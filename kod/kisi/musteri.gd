@@ -125,6 +125,7 @@ func dusun(dt: float) -> void:
 				sepete_at(bakilan_urun)
 				if randf() < 0.18 and not cocuk:
 					soru = true
+					duygu("question", 4.5)
 					soyle("Pardon, %s nerede acaba?" % ["süt", "un", "yumurta", "çay"].pick_random(), 5.0)
 					sure = 5.0
 					isi = Is.TOPLAN
@@ -216,6 +217,9 @@ func kac() -> void:
 	isi = Is.KAC
 	sure = 12.0
 	soyle(Veri.soz("panik"), 2.0)
+	duygu("alert", 3.0)
+	if randf() < 0.3:
+		Ses.cal("ciglik", global_position, -4.0)
 	git(Vector3(12 + randf_range(-1.2, 1.2), 0, 19.8), 4.2)
 
 
@@ -236,6 +240,7 @@ func arabasiz_kal() -> void:
 	sure = 14.0
 	hiz = 2.4
 	soyle("Arabam nerede?!")
+	duygu("question", 4.0)
 
 
 func suca_tepki(id: String, konum: Vector3) -> void:
@@ -260,6 +265,7 @@ func kullan(kim: Node3D) -> void:
 	if soru:
 		soru = false
 		soyle("Çok teşekkür ederim!")
+		duygu("heart")
 		Suc.iyilik("%s için yol gösterdi" % ad, 5)
 		siradaki()
 		return

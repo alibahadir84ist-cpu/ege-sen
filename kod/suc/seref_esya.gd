@@ -65,8 +65,8 @@ func yap(id: String, h: Node) -> void:
 			Suc.isle(id, p)
 		"anons_ayip":
 			s.anons("PIIIRRRT.   ...Pardon.")
-			Ses.cal("cloth4", null, 8.0, 0.35)
-			Ses.cal("scratch_004", null, 6.0, 0.4)
+			Ses.cal("ayip", null, 6.0)
+			s.bekle(1.6, func() -> void: Ses.cal("kalabalik_ooo", null, 0.0))
 			_tepki(p, 40.0, ["Kim yaptı bunu?!", "Ben değildim!", "Çocuklar gülmeyin!"])
 			Suc.isle(id, p)
 		"muzik_boz":
@@ -172,8 +172,8 @@ func yap(id: String, h: Node) -> void:
 			s.de("6 kiloluk tek parça soğan. Terazi itiraz etmedi.", Color("b8f5c4"))
 			Suc.isle(id, p)
 		"tv_ses":
-			for i in 4:
-				Ses.cal("su_akma", (s.market.esyalar["tv_%d" % i] as Node3D).global_position, 5.0, 1.6)
+			for i in 3:
+				s.bekle(i * 1.1, func() -> void: Ses.cal("kalabalik_ooo", p, 6.0, 1.0 + i * 0.12))
 			Ses.cal("question_003", p, 8.0, 0.7)
 			_tepki(p, 16.0, ["Kısın şunu!", "Gol mü oldu?"])
 			Suc.isle(id, p)

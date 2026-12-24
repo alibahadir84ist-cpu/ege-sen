@@ -18,6 +18,7 @@ var _ipucu_bekle := 0.0
 var _ok: Label3D
 var _afisler: Array[Node3D] = []
 var _dusuk_uyari := false
+var _menu_kamera: Camera3D
 var _konsol := Konsol.new(self)
 
 
@@ -93,6 +94,10 @@ func _kur() -> void:
 	_ok.no_depth_test = true
 	_ok.visible = false
 	market.add_child(_ok)
+	var ug := Node3D.new()
+	ug.position = Vector3(0, 2, 6)
+	market.add_child(ug)
+	Ses.dongu("g_kalabalik", ug, -26.0, 40.0)
 	_ayar_degisti()
 	market.isaretleri_yenile()
 	_afis_kontrol()
@@ -145,12 +150,16 @@ func _baslat() -> void:
 func menuye_don() -> void:
 	get_tree().paused = false
 	oynaniyor = false
-	if market == null:
-		Durum.sifirla()
-		_kur()
+	Durum.sifirla()
+	_kur()
 	hud.visible = false
 	ege.kilitli = true
-	ege.isinlan(Vector3(6.6, 0.05, 7.4), 0.72)
+	_menu_kamera = Camera3D.new()
+	_menu_kamera.fov = 58
+	market.add_child(_menu_kamera)
+	_menu_kamera.look_at_from_position(Vector3(17.2, 3.2, 8.2), Vector3(-1, 0.9, -1.5))
+	_menu_kamera.make_current()
+	ege.isinlan(BASLANGIC)
 	fare(false)
 	Ses.muzik("market_3")
 	pencere.ana_menu(yeni_oyun, devam_et, func() -> void: get_tree().quit())

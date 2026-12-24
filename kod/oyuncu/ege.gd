@@ -239,8 +239,8 @@ func _hedef_bul() -> void:
 			h = r["collider"]
 	if h == null:
 		h = _yakin_urun(hedef_konum)
-	if h != hedef:
-		if hedef is Urun and is_instance_valid(hedef):
+	if not is_instance_valid(hedef) or h != hedef:
+		if is_instance_valid(hedef) and hedef is Urun:
 			(hedef as Urun).gorsel.material_overlay = null
 		hedef = h
 		if hedef is Urun:

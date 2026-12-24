@@ -4,7 +4,6 @@ extends Node3D
 
 const EN := 22.0
 const BOY := 18.0
-const YUKSEK := 5.0
 const HUCRE := 0.5
 const SUTUNLAR := [-15.0, -9.0, -3.0, 3.0, 9.0, 15.0]
 const SIRALAR := [1.0, -8.5]
@@ -24,6 +23,7 @@ var izgara := AStarGrid2D.new()
 var isiklar: Array[Light3D] = []
 var ortam: WorldEnvironment
 var gunes: DirectionalLight3D
+var yansima: ReflectionProbe
 var _bolmeler: Array[Dictionary] = []
 
 
@@ -39,6 +39,7 @@ func _ready() -> void:
 	for i in DIZI.size():
 		_reyon(DIZI[i], Vector3(SUTUNLAR[i % 6], 0, SIRALAR[i / 6]))
 	EsyaKurucu.kur(self)
+	DekorKurucu.kur(self)
 	SokakKurucu.kur(self)
 
 
@@ -105,90 +106,40 @@ func urun_onu(id: String, uzak := 1.15) -> Vector3:
 
 func _reyon(ad: String, m: Vector3) -> void:
 	reyon_merkez[ad] = m
-	var renk := Color(RENKLER[ad])
-	var ahsap: bool = ad in ["Meyve", "Sebze", "Fırın"]
-	var soguk: bool = ad in ["Süt ve Kahvaltı", "Kasap ve Balık", "Dondurulmuş"]
-	var g := Yapici.mat("b98050" if ahsap else ("eef5fb" if soguk else "e6e8ee"), 0.6)
-	var t := Yapici.mat("a06c40" if ahsap else ("d5e6f3" if soguk else "f4f5f8"), 0.5)
-	var c := Yapici.mat(renk, 0.5)
-	var y := Yapici.new()
-	var uz := 7.1
-	y.kutu(Vector3(1.36, 0.2, uz), m + Vector3(0, 0.1, 0), Yapici.mat(renk.darkened(0.45), 0.6))
-	y.kutu(Vector3(0.07, 1.8, uz), m + Vector3(0, 1.1, 0), g)
-	for h: float in [0.24, 0.8, 1.36]:
-		y.kutu(Vector3(1.34, 0.045, uz), m + Vector3(0, h, 0), t)
-		for s: float in [-1, 1]:
-			y.kutu(Vector3(0.025, 0.1, uz), m + Vector3(s * 0.675, h + 0.005, 0), c)
-	for s: float in [-1, 1]:
-		y.kutu(Vector3(1.4, 2.0, 0.08), m + Vector3(0, 1.0, s * uz * 0.5), c)
-	y.kutu(Vector3(0.5, 0.14, uz), m + Vector3(0, 2.02, 0), c)
-	if soguk:
-		for s: float in [-1, 1]:
-			y.kutu(Vector3(0.04, 0.04, uz - 0.2), m + Vector3(s * 0.24, 1.93, 0), Yapici.mat("bfe9ff", 0.4, 1.6))
-	y.bitir(self)
-	kati(m + Vector3(0, 1.0, 0), Vector3(1.36, 2.0, uz))
+	RafKurucu.govde(self, ad, m)
+	kati(m + Vector3(0, 1.0, 0), Vector3(1.36, 2.0, RafKurucu.UZUN))
 	var l := Veri.urunler.filter(func(u: Dictionary) -> bool: return u["reyon"] == ad)
 	for i in l.size():
 		_sutun(l[i]["id"], m, 1.0 if i < 5 else -1.0, (i % 5 - 2) * 1.38, (i * 2 + i / 5) % 3)
+	RafKurucu.uclar(self, ad, m, l)
 	var tb := Tabela.new()
-	tb.kur(ad, renk)
+	tb.kur(ad, Color(RENKLER[ad]))
 	add_child(tb)
 	tb.position = m + Vector3(0, 3.35, 0)
 	tabelalar[ad] = tb
 
 
 func _sutun(id: String, m: Vector3, yon: float, dz: float, kat: int) -> void:
-	var yuk: Array[float] = [0.265, 0.825, 1.385]
 	var u := Urun.new()
 	u.kur(id)
 	add_child(u)
 	var donus := Basis(Vector3.UP, PI / 2 * yon)
-	u.ev = Transform3D(donus, m + Vector3(yon * 0.5, yuk[kat], dz))
+	u.ev = Transform3D(donus, m + Vector3(yon * 0.53, RafKurucu.KATLAR[kat] + 0.022, dz))
 	u.global_transform = u.ev
 	u.sutun = {"yon": yon, "merkez": m + Vector3(yon * 0.36, 0, dz), "kat": kat}
 	urunler[id] = u
-	# süs kopyaları
-	var mesh := Veri.urun_mesh(id)
-	var k := mesh.get_aabb().size
-	var ara := maxf(k.x, 0.12) + 0.035
-	var derin := maxf(k.z, 0.12) + 0.03
-	var yerler: Array[Transform3D] = []
-	var yan := clampi(floori(1.26 / ara), 1, 7)
-	for h in 3:
-		if k.y > 0.5:
-			break
-		for a in yan:
-			for d in clampi(floori(0.56 / derin), 1, 2):
-				var z := (a - (yan - 1) * 0.5) * ara
-				var x := 0.53 - d * derin
-				if h == kat and absf(z) < k.x * 0.5 + 0.24 and d == 0:
-					continue
-				if h == kat and absf(z) < k.x * 0.3 and k.z > 0.24:
-					continue
-				yerler.append(Transform3D(donus.rotated(Vector3.UP, randf_range(-0.12, 0.12)), m + Vector3(yon * maxf(x, 0.2), yuk[h], dz + z)))
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = mesh
-	mm.instance_count = yerler.size()
-	for i in yerler.size():
-		mm.set_instance_transform(i, yerler[i])
-	var mi := MultiMeshInstance3D.new()
-	mi.multimesh = mm
-	add_child(mi)
+	var mi := RafKurucu.sus(self, id, m, yon, dz, kat)
 	_bolmeler.append({"id": id, "sus": mi, "dolu": true, "merkez": u.sutun["merkez"], "yon": yon})
 	u.sutun["bolme"] = _bolmeler.size() - 1
-	# fiyat etiketi ve bakıldı işareti
-	var ey: Vector3 = m + Vector3(yon * 0.7, yuk[kat] - 0.035, dz)
-	var plaka := MeshInstance3D.new()
-	var pm := BoxMesh.new()
-	pm.size = Vector3(0.012, 0.13, 0.5)
-	pm.material = Yapici.mat("fffbe8", 0.8)
-	plaka.mesh = pm
-	plaka.position = ey
-	plaka.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(plaka)
-	u.etiket_yazi = Yapici.etiket(self, "", ey + Vector3(yon * 0.009, 0, 0), Vector3(0, 90 * yon, 0), 40, Color("23262e"), 0.00115)
-	u.tik = Yapici.etiket(self, "✔", ey + Vector3(yon * 0.012, 0.02, -0.29 * yon), Vector3(0, 90 * yon, 0), 90, Color("1fa84a"), 0.0016, 8)
+	var ey: Vector3 = m + Vector3(yon * 0.715, RafKurucu.KATLAR[kat] - 0.03, dz)
+	var y := Yapici.new()
+	y.kutu(Vector3(0.012, 0.15, 0.52), ey, Doku.duz("fffdf4", 0.7))
+	y.kutu(Vector3(0.013, 0.15, 0.05), ey + Vector3(0.0005 * yon, 0, 0.26 * yon), Doku.duz(Color(RENKLER[u.bilgi["reyon"]]), 0.7))
+	y.bitir(self, false)
+	u.etiket_yazi = Yapici.etiket(self, "", ey + Vector3(yon * 0.009, 0.004, -0.02 * yon), Vector3(0, 90 * yon, 0), 46, Color("23262e"), 0.00115)
+	u.etiket_yazi.font = Yazi.kalin()
+	u.etiket_yazi.line_spacing = -14
+	u.tik = Yapici.etiket(self, "✔", ey + Vector3(yon * 0.014, 0.0, -0.215 * yon), Vector3(0, 90 * yon, 0), 80, Color("1fa84a"), 0.0013, 6)
 	etiket_yaz(id)
 	u.bakildi_isareti()
 

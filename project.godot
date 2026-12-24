@@ -28,6 +28,10 @@ window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="res://assets/yazi/arayuz.tres"
+
 [physics]
 
 common/physics_ticks_per_second=60

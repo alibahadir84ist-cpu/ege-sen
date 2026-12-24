@@ -20,6 +20,8 @@ var _govde: Node3D
 var _son_anim := ""
 var _bekle := 0.0
 var kayma := 0.0
+var _duygu: Sprite3D
+var _duygu_tw: Tween
 
 
 static func dokunun(k: Kisi, m: Market, model: String, isim: String, konum: Vector3, olcek := 1.0) -> void:
@@ -44,7 +46,8 @@ static func dokunun(k: Kisi, m: Market, model: String, isim: String, konum: Vect
 		k._anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	k._balon = Label3D.new()
 	k._balon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	k._balon.font_size = 44
+	k._balon.font = Yazi.kalin()
+	k._balon.font_size = 46
 	k._balon.pixel_size = 0.004
 	k._balon.outline_size = 16
 	k._balon.outline_modulate = Color("23262e")
@@ -73,6 +76,26 @@ func soyle(metin: String, sure := 2.8) -> void:
 	_balon.text = metin
 	_balon.visible = true
 	_balon_sure = sure
+
+
+## Başın üstünde kısa bir duygu balonu.
+func duygu(ad_: String, sure := 2.2) -> void:
+	if _duygu == null:
+		_duygu = Sprite3D.new()
+		_duygu.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_duygu.pixel_size = 0.011
+		_duygu.no_depth_test = true
+		_duygu.position.y = 2.45 * boy
+		add_child(_duygu)
+	_duygu.texture = load("res://assets/2d/duygu/emote_%s.png" % ad_)
+	_duygu.visible = true
+	_duygu.scale = Vector3.ONE * 0.2
+	if _duygu_tw:
+		_duygu_tw.kill()
+	_duygu_tw = _duygu.create_tween()
+	_duygu_tw.tween_property(_duygu, "scale", Vector3.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_duygu_tw.tween_interval(sure)
+	_duygu_tw.tween_callback(_duygu.hide)
 
 
 func son_soz() -> String:
@@ -152,6 +175,7 @@ func kay() -> void:
 	if kayma > 0.0:
 		return
 	kayma = 1.8
+	duygu("stars")
 	soyle(["Hoooop!", "Ayağım kaydı!", "Kim koydu bunu buraya!"].pick_random())
 	Ses.cal("kayma", global_position)
 
@@ -179,6 +203,7 @@ func gorur_mu(p: Vector3, carpan: float) -> bool:
 
 func suca_tepki(_id: String, konum: Vector3) -> void:
 	don(konum, 1.0)
+	duygu(["exclamation", "anger", "faceAngry"].pick_random())
 	if _balon_sure < 0.6:
 		soyle(Veri.soz("gordum"))
 

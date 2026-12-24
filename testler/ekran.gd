@@ -9,7 +9,7 @@ const NOKTA := {
 	"dondurulmus": [Vector3(-0.2, 1.6, -4.4), Vector3(-3.0, 0.9, -9)],
 	"kasalar": [Vector3(5.5, 2.2, 5.6), Vector3(-5, 0.9, 11.5)],
 	"kafe": [Vector3(-11.8, 1.9, 6.4), Vector3(-19, 0.7, 13.5)],
-	"genel": [Vector3(20.5, 4.4, 16.5), Vector3(-6, 0, -4)],
+	"genel": [Vector3(20.4, 3.4, 8.6), Vector3(-4, 0.4, 1)],
 	"sag": [Vector3(15.5, 1.8, 5.4), Vector3(21.5, 1.0, -4)],
 	"sol": [Vector3(-16.8, 1.8, 6.4), Vector3(-21.5, 1.0, -7)],
 	"depo": [Vector3(-12.6, 1.7, -14.6), Vector3(-20, 0.7, -16.6)],

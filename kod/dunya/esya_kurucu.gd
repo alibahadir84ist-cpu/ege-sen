@@ -36,7 +36,7 @@ static func _kasalar(m: Market) -> void:
 
 static func _danisma(m: Market) -> void:
 	var y := Yapici.new()
-	y.kutu(Vector3(5.0, 1.0, 0.8), Vector3(18.6, 0.5, 10.5), Yapici.mat("2f9e6e", 0.5))
+	y.kutu(Vector3(5.0, 1.0, 0.8), Vector3(18.6, 0.5, 10.5), Doku.mat("planks040", 1.6, Color("f7dcbc"), 0.9, 1.0))
 	y.kutu(Vector3(5.1, 0.06, 0.95), Vector3(18.6, 1.03, 10.5), Yapici.mat("fff8ea", 0.4))
 	y.bitir(m)
 	m.kati(Vector3(18.6, 0.5, 10.5), Vector3(5.0, 1.0, 0.8))
@@ -179,7 +179,7 @@ static func _sol_duvar(m: Market) -> void:
 		for s: float in [-1, 1]:
 			_sus(m, "furniture-kit/chairCushion", Vector3(p[0] + s * 0.98, 0, p[1]), 1.0, -90 * s)
 	var td := _ekle(m, "tadim", Etkilesimli.yap(m, "tadim", "Tadım standı", Vector3(-14.0, 0, 8.2), Vector3(1.4, 1.2, 0.8), "Bir tane al"))
-	_kutu(td, Vector3(1.4, 0.95, 0.7), Vector3(0, 0.475, 0), Yapici.mat("f2b01e", 0.6))
+	_kutu(td, Vector3(1.4, 0.95, 0.7), Vector3(0, 0.475, 0), Doku.mat("woodfloor062", 1.5, Color("ffe6c4"), 0.8, 0.5))
 	_kutu(td, Vector3(1.5, 0.06, 0.8), Vector3(0, 0.98, 0), Yapici.mat("ffffff"))
 	_kutu(td, Vector3(1.4, 0.5, 0.05), Vector3(0, 2.0, 0.35), Yapici.mat("e8413c"))
 	Yapici.etiket(td, "TADIN!", Vector3(0, 2.0, 0.31), Vector3(0, 180, 0), 90, Color.WHITE, 0.004)
@@ -201,7 +201,7 @@ static func _koridor(m: Market) -> void:
 		_kutu(lv, Vector3(0.42, 0.75, 0.03), Vector3(0, 0.36, s * 0.12), Yapici.mat("ffd21f", 0.6), Basis(Vector3.RIGHT, s * 0.28))
 		Yapici.etiket(lv, "DİKKAT\nISLAK", Vector3(0, 0.4, s * 0.145), Vector3(-16 if s > 0 else 16, 0 if s > 0 else 180, 0), 40, Color("23262e"), 0.003)
 	var tz := _ekle(m, "terazi", Etkilesimli.yap(m, "terazi", "Manav terazisi", Vector3(-15.0, 0, 5.4), Vector3(0.8, 1.3, 0.7), "Tart"))
-	_kutu(tz, Vector3(0.6, 0.9, 0.55), Vector3(0, 0.45, 0), Yapici.mat("4fae4a", 0.6))
+	_kutu(tz, Vector3(0.6, 0.9, 0.55), Vector3(0, 0.45, 0), Doku.mat("woodfloor062", 1.5, Color("ffe6c4"), 0.8, 0.5))
 	_kutu(tz, Vector3(0.7, 0.05, 0.6), Vector3(0, 0.95, 0), Yapici.mat("c9d0da", 0.25))
 	_kutu(tz, Vector3(0.4, 0.3, 0.06), Vector3(0, 1.25, 0.22), Yapici.mat("23262e", 0.3))
 	tz.bilgi["yazi"] = Yapici.etiket(tz, "0 g", Vector3(0, 1.25, 0.18), Vector3(0, 180, 0), 48, Color("7dff9a"), 0.003)
@@ -222,11 +222,16 @@ static func _kapi(m: Market) -> void:
 	m.add_child(kp)
 	m.esyalar["kapi"] = kp
 	var y := Yapici.new()
+	var cam := Yapici.new()
 	for x: float in [10.3, 13.7]:
-		y.kutu(Vector3(0.14, 1.7, 0.9), Vector3(x, 0.85, 15.9), Yapici.mat("9aa6b8", 0.5))
-		y.kutu(Vector3(0.16, 0.08, 0.92), Vector3(x, 1.72, 15.9), Yapici.mat("e8413c", 0.4, 0.8))
+		for dz: float in [-0.4, 0.4]:
+			y.kutu(Vector3(0.09, 1.7, 0.09), Vector3(x, 0.85, 15.9 + dz), Doku.duz("23272f", 0.4))
+		y.kutu(Vector3(0.09, 0.12, 0.9), Vector3(x, 0.06, 15.9), Doku.duz("23272f", 0.4))
+		y.kutu(Vector3(0.1, 0.07, 0.9), Vector3(x, 1.72, 15.9), Doku.isik("ff4a3d", 1.8))
+		cam.kutu(Vector3(0.03, 1.5, 0.72), Vector3(x, 0.9, 15.9), Yapici.cam(Color(0.6, 0.9, 1.0, 0.25)))
 		m.kati(Vector3(x, 0.85, 15.9), Vector3(0.14, 1.7, 0.9), false)
 	y.bitir(m)
+	cam.bitir(m, false)
 	var al := _ekle(m, "alarm", Etkilesimli.yap(m, "alarm", "Yangın alarmı düğmesi", Vector3(16.2, 1.2, 17.9), Vector3(0.4, 0.4, 0.2), "Oku", Callable(), false))
 	_kutu(al, Vector3(0.3, 0.3, 0.08), Vector3(0, 0.2, 0), Yapici.mat("d62828", 0.4))
 	_kutu(al, Vector3(0.12, 0.12, 0.06), Vector3(0, 0.2, -0.06), Yapici.mat("ffffff", 0.4))

@@ -181,11 +181,12 @@ func birak() -> void:
 	var u := s.ege.tasinan
 	if u == null:
 		return
-	if s.ege.hedef is Musteri:
-		s.kisi_isi.yap("arabaya_at", s.ege.hedef)
+	var h: Node = s.ege.hedef if is_instance_valid(s.ege.hedef) else null
+	if h is Musteri:
+		s.kisi_isi.yap("arabaya_at", h)
 		return
-	if s.ege.hedef is Kasa:
-		s.esya_isi.yap("vazgec", s.ege.hedef)
+	if h is Kasa:
+		s.esya_isi.yap("vazgec", h)
 		return
 	s.ege.elden_cikar()
 	var p := s.ege.birakma_yeri()

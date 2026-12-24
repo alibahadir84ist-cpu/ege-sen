@@ -49,6 +49,8 @@ static func cam(renk := Color(0.75, 0.9, 1.0, 0.18)) -> StandardMaterial3D:
 static func etiket(ata: Node3D, metin: String, konum: Vector3, donus: Vector3, boy := 48, renk := Color.WHITE, piksel := 0.005, kenar := 0) -> Label3D:
 	var l := Label3D.new()
 	l.text = metin
+	l.font = Yazi.kalin()
+	l.line_spacing = -12
 	l.font_size = boy
 	l.pixel_size = piksel
 	l.modulate = renk

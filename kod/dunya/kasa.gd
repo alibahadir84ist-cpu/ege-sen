@@ -33,8 +33,8 @@ static func olustur(m: Market, n: int, konum: Vector3, eks: bool) -> Kasa:
 	m.add_child(k)
 	m.izgara_kapat(konum, Vector3(1.0, 1, 3.0), 0.25)
 	var y := Yapici.new()
-	y.kutu(Vector3(0.95, 0.82, 3.0), Vector3(0, 0.41, 0), Yapici.mat("f1f3f7", 0.5))
-	y.kutu(Vector3(1.0, 0.07, 3.05), Vector3(0, 0.86, 0), Yapici.mat("2f9e6e", 0.5))
+	y.kutu(Vector3(0.95, 0.82, 3.0), Vector3(0, 0.41, 0), Doku.mat("planks040", 1.6, Color("f7dcbc"), 0.9, 1.0))
+	y.kutu(Vector3(1.0, 0.07, 3.05), Vector3(0, 0.86, 0), Doku.duz("f6f7fa", 0.3))
 	y.kutu(Vector3(0.6, 0.03, 1.7), Vector3(-0.1, 0.905, -0.6), Yapici.mat("23262e", 0.6))
 	y.kutu(Vector3(0.05, 2.2, 0.05), Vector3(0.42, 1.95, 1.35), Yapici.mat("8a93a3", 0.4))
 	y.bitir(k)
@@ -47,7 +47,7 @@ static func olustur(m: Market, n: int, konum: Vector3, eks: bool) -> Kasa:
 	k.isik.position = Vector3(0.42, 3.1, 1.35)
 	k.add_child(k.isik)
 	for a: float in [0, 180]:
-		Yapici.etiket(k, "EKSPRES\nEn çok 5 ürün" if eks else str(n), Vector3(0.42, 3.1, 1.35 + (0.08 if a == 0 else -0.08)), Vector3(0, a, 0), 34 if eks else 96, Color.WHITE, 0.004)
+		Yapici.etiket(k, "EKSPRES\nEn çok 5 ürün" if eks else str(n), Vector3(0.42, 3.1, 1.35 + (0.08 if a == 0 else -0.08)), Vector3(0, a, 0), 34 if eks else 96, Color.WHITE, 0.0028 if eks else 0.004).font = Yazi.baslik()
 	return k
 
 
@@ -103,3 +103,4 @@ func homurdan() -> void:
 	for k in kuyruk:
 		if k.has_method("soyle"):
 			k.call("soyle", Veri.soz("soylenme"), 2.6)
+			k.call("duygu", ["anger", "faceAngry", "dots3"].pick_random())

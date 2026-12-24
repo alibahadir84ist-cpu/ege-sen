@@ -5,9 +5,9 @@ extends RefCounted
 
 static func kur(m: Market) -> void:
 	var y := Yapici.new()
-	y.kutu(Vector3(120, 0.1, 6.0), Vector3(0, -0.06, 21.3), Yapici.mat("b9bcc4", 0.9))
-	y.kutu(Vector3(120, 0.1, 10.0), Vector3(0, -0.12, 29.2), Yapici.mat("3d4149", 0.95))
-	y.kutu(Vector3(120, 0.1, 5.0), Vector3(0, -0.06, 36.6), Yapici.mat("b9bcc4", 0.9))
+	y.kutu(Vector3(120, 0.1, 6.0), Vector3(0, -0.06, 21.3), Doku.mat("pavingstones128", 3.0, Color("f2ece2"), 1.0, 0.8))
+	y.kutu(Vector3(120, 0.1, 10.0), Vector3(0, -0.12, 29.2), Doku.mat("asphalt031", 4.0, Color("6a6f7a"), 1.0, 0.8))
+	y.kutu(Vector3(120, 0.1, 5.0), Vector3(0, -0.06, 36.6), Doku.mat("pavingstones128", 3.0, Color("f2ece2"), 1.0, 0.8))
 	for i in range(-14, 15):
 		y.kutu(Vector3(1.8, 0.02, 0.16), Vector3(i * 4.0, -0.05, 29.2), Yapici.mat("f4f4f4", 0.8))
 	y.kutu(Vector3(4.2, 0.03, 2.0), Vector3(12, 0.015, 19.6), Yapici.mat("2f9e6e", 0.95))
@@ -17,9 +17,9 @@ static func kur(m: Market) -> void:
 	for i in bina.size():
 		_model(m, "city-kit/building-" + bina[i], Vector3(-42 + i * 9.4, 0, 43), 7.0, 180)
 	for x: float in [-19, -12, -5, 2, 20]:
-		_model(m, "holiday-kit/tree", Vector3(x, 0, 22.6), 1.25, x * 40)
+		_model(m, "nature-kit/tree_default", Vector3(x, 0, 22.8), 3.6, x * 40)
 	for x: float in [-34, -20, -6, 8, 22, 34]:
-		_model(m, "holiday-kit/tree", Vector3(x, 0, 37.2), 1.7, x * 30)
+		_model(m, "nature-kit/tree_oak", Vector3(x, 0, 37.2), 5.0, x * 30)
 	var arac := ["sedan", "taxi", "van", "hatchback-sports", "delivery", "suv"]
 	for i in arac.size():
 		var a := _model(m, "car-kit/" + arac[i], Vector3.ZERO, 1.35, 90 if i % 2 == 0 else -90)

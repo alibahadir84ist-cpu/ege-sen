@@ -41,6 +41,45 @@ static func yazi(ata: Node, metin: String, boy := 18, renk := KREM, kenar := 0) 
 	return l
 
 
+const SIMGE := {"Sol tık": "mouse_left", "Boşluk": "keyboard_space", "Ctrl": "keyboard_ctrl", "Shift": "keyboard_shift", "Tab": "keyboard_tab", "Esc": "keyboard_escape"}
+
+
+## "E: İncele   Z: Şerefsizlik" yazısını tuş simgeleriyle gösterir.
+static func tuslar(ata: Node, metin: String, boy: int) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 5)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ata.add_child(h)
+	tus_doldur(h, metin, boy)
+	return h
+
+
+static func tus_doldur(h: HBoxContainer, metin: String, boy: int) -> void:
+	for c in h.get_children():
+		h.remove_child(c)
+		c.queue_free()
+	for p in metin.replace("  ·  ", "   ").split("   ", false):
+		var tus := p.strip_edges().get_slice(":", 0)
+		var ad: String = SIMGE.get(tus, "keyboard_" + tus.to_lower() if tus.length() == 1 else "")
+		var yol := "res://assets/2d/tus/%s.png" % ad
+		if ":" in p and not ad.is_empty() and ResourceLoader.exists(yol):
+			var r := TextureRect.new()
+			r.texture = load(yol)
+			r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			r.custom_minimum_size = Vector2.ONE * boy * 1.75
+			r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			h.add_child(r)
+			p = p.get_slice(":", 1).strip_edges() + ("" if p.count(":") < 2 else ":" + p.get_slice(":", 2))
+		var l := yazi(h, p.strip_edges(), boy, Color.WHITE, 8)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var a := Control.new()
+		a.custom_minimum_size.x = boy * 0.5
+		h.add_child(a)
+	h.reset_size()
+
+
 static func bar(ata: Node, renk: Color, boy: Vector2) -> ProgressBar:
 	var b := ProgressBar.new()
 	b.custom_minimum_size = boy

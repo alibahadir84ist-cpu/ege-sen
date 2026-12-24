@@ -177,10 +177,10 @@ func liste_cep() -> void:
 	if Durum.liste.is_empty():
 		Arac.yazi(a, "Bar dolunca gelecek.\n%d ürün kaldı." % (Durum.toplam() - Durum.bakilan.size()), 16)
 	for id: String in Durum.liste:
-		Arac.yazi(a, "%s %s   %s" % ["✔" if Durum.alinan.has(id) else ("🛒" if Durum.sepet.has(id) else "○"), Veri.urun(id)["ad"], Veri.tl(Durum.fiyat(id))], 16)
+		Arac.yazi(a, "%s %s   %s" % ["✔" if Durum.alinan.has(id) else ("●" if Durum.sepet.has(id) else "○"), Veri.urun(id)["ad"], Veri.tl(Durum.fiyat(id))], 16)
 	Arac.yazi(b, "Cep   %d/%d" % [Durum.cep_dolu_yer(), int(Veri.denge["cep_yeri"])], 22, Color("ff8fd0"))
 	for x: Dictionary in Durum.cep:
-		Arac.yazi(b, "%s%s   %s" % ["⚠ " if x["etiketli"] else "", Veri.urun(x["id"])["ad"], Veri.tl(int(x["deger"]))], 16)
+		Arac.yazi(b, "%s%s   %s" % ["! " if x["etiketli"] else "", Veri.urun(x["id"])["ad"], Veri.tl(int(x["deger"]))], 16)
 	if Durum.kasa_nakit > 0:
 		Arac.yazi(b, "Kasadan nakit   " + Veri.tl(Durum.kasa_nakit), 16)
 	Arac.yazi(b, "Toplam ganimet: " + Veri.tl(Durum.ganimet()), 17, Arac.SARI)

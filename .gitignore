@@ -1,0 +1,8 @@
+.godot/
+*.exe
+*.pck
+*.zip
+yedekler/
+ekran/tmp/
+testler/sonuc.json
+/android/

@@ -1,0 +1,83 @@
+{
+ "selam_iyi": [
+  "Merhaba Ege, nasılsın?",
+  "Geçen gün yardım ettin, unutmadım.",
+  "Ne efendi çocuk.",
+  "Buyur geç, sen önden."
+ ],
+ "selam_orta": [
+  "Pardon, süt nerede?",
+  "Fiyatlar uçmuş yine.",
+  "Affedersin, geçebilir miyim?",
+  "Bu karpuz iyi mi acaba?"
+ ],
+ "selam_kotu": [
+  "Çantama dikkat edeyim.",
+  "Bu yine geldi!",
+  "Çocuklar, yanıma gelin.",
+  "Senin afişini gördüm ben."
+ ],
+ "gordum": [
+  "Ne yapıyorsun sen?!",
+  "Ayıp ayıp!",
+  "Gözümün önünde ya!",
+  "Güvenliiik!",
+  "Annen biliyor mu bunu?",
+  "Ben bunu müdüre söyleyeceğim!"
+ ],
+ "korku": [
+  "AAAY!",
+  "Yüreğim ağzıma geldi!",
+  "Kalbim! Kalbim durdu!"
+ ],
+ "panik": [
+  "Kaçın!",
+  "Bu markete bir daha gelmem!",
+  "Herkes çıksın!"
+ ],
+ "soylenme": [
+  "Sıra var sıra!",
+  "Biz burada ağaç mıyız?",
+  "Pes doğrusu.",
+  "Bugün bitmez bu."
+ ],
+ "guvenlik_izle": [
+  "Seni izliyorum.",
+  "Bir yardımcı olayım mı?",
+  "Cebinde ne var senin?"
+ ],
+ "guvenlik_kovala": [
+  "Dur orada!",
+  "Gel buraya!",
+  "Kaçma!"
+ ],
+ "guvenlik_kayip": [
+  "Nereye gitti bu?",
+  "Yemin ederim buradaydı."
+ ],
+ "guvenlik_yakala": [
+  "Yakaladım! Cepleri boşalt.",
+  "Bitti bu iş, gel bakalım."
+ ],
+ "kasiyer": [
+  "Hoş geldiniz, poşet ister misiniz?",
+  "PiKart var mı?",
+  "Bozuğunuz var mı?"
+ ],
+ "ege_bakma": [
+  "Fena değil.",
+  "Buna bu para verilir mi?",
+  "Annem bunu alırdı.",
+  "Koklasam ayıp olur mu?",
+  "Bunu bir yerden tanıyorum.",
+  "Güzelmiş, almayacağım ama.",
+  "Üç kere baktım, hâlâ aynı."
+ ],
+ "ege_seref": [
+  "Bunu kimse görmedi.",
+  "Bir şey olmaz.",
+  "Sanat bu, anlamazlar.",
+  "Yakıştı.",
+  "Benden bilmesinler."
+ ]
+}

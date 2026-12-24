@@ -17,9 +17,17 @@ const SONLAR := {
 	"efsane": ["MARKET EFSANESİ", "120 ürüne baktın, parasını ödedin, teyzeye yol gösterdin. Kasiyer ağladı.", "2f9fd8"],
 	"durust": ["DÜRÜST MÜŞTERİ", "Aldın, ödedin, çıktın. Fişin bile cebinde. Kimse inanmayacak.", "4fae4a"],
 	"bakiyordum": ["SADECE BAKIYORDUM", "120 ürüne tek tek baktın ve hiçbirini almadın. Reyon görevlisi seni rüyasında görecek.", "607d9c"],
+	"cirak": ["FIRININ ÇIRAĞI", "Sabahın dördü, önlük, un ve Emre Bayhan. İlk simidin yamuktu. Emre yine de vitrine koydu.", "d9913a"],
+	"surgun": ["MAHALLEDEN SÜRGÜN", "Herkes imza verdi, kediler bile. Bavulunu Nermin Teyze topladı, terliğini de geri istedi.", "8a3b6b"],
+	"doom": ["DOOM'UN GAZABI", "Kaleden geriye bir avuç kül ve bir beyaz ayakkabı kaldı. Doom ikisini de süpürttü.", "2a5c39"],
+	"doom_belasi": ["DOOM'U DELİRTEN", "Dünyanın en korkulan adamı bugün ağladı. Pembe pelerininin ucuyla gözünü sildi. Kaleyi satılığa çıkardı.", "3a9d5a"],
 	"bos": ["BOŞ GÜN", "Elin kolun boş çıktın. Bu da bir sondur, ama iyisi değil.", "6c7788"],
 }
+const PC_SONLARI := ["cirak", "surgun", "doom", "doom_belasi"]
 var acik := ""
+var sohbet_giris: LineEdit
+var _sohbet_liste: Label
+var _sohbet_kaydir: ScrollContainer
 var _kok: Control
 var _icerik: VBoxContainer
 var konsol_giris: LineEdit
@@ -35,8 +43,14 @@ func kapat() -> void:
 		_kok.queue_free()
 		_kok = null
 	konsol_giris = null
+	sohbet_giris = null
 	acik = ""
 	kapandi.emit()
+
+
+## Bu sürümde görülebilecek sonlar ("bos" dışında).
+static func sonlar() -> Array:
+	return SONLAR.keys().filter(func(i: String) -> bool: return i != "bos" and (Surum.pc() or i not in PC_SONLARI))
 
 
 func _yeni(ad: String, renk := Color(0.05, 0.06, 0.1, 0.72), en := 0.0) -> VBoxContainer:
@@ -68,7 +82,7 @@ func ana_menu(basla: Callable, devam: Callable, cik: Callable) -> void:
 	var ilk := Arac.dugme(v, "Yeni gün", basla)
 	var d := Arac.dugme(v, "Devam et", devam)
 	d.disabled = not Durum.kayit_var()
-	Arac.dugme(v, "Son albümü   %d / %d" % [Durum.album.size(), SONLAR.size() - 1], func() -> void: album(ana_menu.bind(basla, devam, cik)))
+	Arac.dugme(v, "Son albümü   %d / %d" % [Durum.album.size(), sonlar().size()], func() -> void: album(ana_menu.bind(basla, devam, cik)))
 	Arac.dugme(v, "Ayarlar", func() -> void: ayarlar(ana_menu.bind(basla, devam, cik)))
 	Arac.dugme(v, "Çıkış", cik)
 	(d if not d.disabled else ilk).grab_focus()
@@ -107,12 +121,113 @@ func ayarlar(geri: Callable) -> void:
 	o.selected = int(Ayar.al("kalite"))
 	o.item_selected.connect(func(i: int) -> void: Ayar.koy("kalite", i))
 	k.add_child(o)
+	if Surum.pc():
+		_zeka_ayari(v)
 	var t := CheckButton.new()
 	t.text = "Tam ekran"
 	t.button_pressed = bool(Ayar.al("tam_ekran"))
 	t.toggled.connect(func(x: bool) -> void: Ayar.koy("tam_ekran", x))
 	v.add_child(t)
 	Arac.dugme(v, "Geri", geri).grab_focus()
+
+
+## NPC'leri Claude Code ya da Codex'e bağlama. Program ve hesap oyuncunun kendi bilgisayarındadır.
+func _zeka_ayari(v: VBoxContainer) -> void:
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	Arac.yazi(h, "NPC zekâsı", 20).custom_minimum_size.x = 170
+	var o := OptionButton.new()
+	for x: String in ["Kapalı (hazır cevaplar)", "Claude (Claude Code)", "Codex"]:
+		o.add_item(x)
+	o.selected = int(Ayar.al("zeka"))
+	h.add_child(o)
+	var a := Arac.yazi(v, "", 15, Color("9aa6b8"))
+	a.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	a.custom_minimum_size.x = 500
+	var yaz := func() -> void:
+		a.text = ["Birine bakıp Y'ye basınca yazışırsın. Bağlarsan herkes seninle gerçekten konuşur.",
+			"Bilgisayarındaki Claude Code ile çalışır. API anahtarı gerekmez, kendi hesabının kullanım hakkından harcar.", "Bilgisayarındaki Codex ile çalışır. API anahtarı gerekmez, kendi hesabının kullanım hakkından harcar."][int(Ayar.al("zeka"))]
+	yaz.call()
+	var b := Arac.dugme(v, "Bağlantıyı dene", func() -> void:
+		var z := int(Ayar.al("zeka"))
+		if z == 0:
+			a.text = "Önce Claude ya da Codex seç."
+		elif Zeka.sor("Bir oyun karakterisin. Yalnızca şunu yaz: {\"soz\": \"Bağlantı tamam, mahalle seni bekliyor!\", \"duygu\": \"mutlu\", \"eylem\": \"yok\"}", "Merhaba", func(c: Dictionary) -> void:
+			if is_instance_valid(a):
+				a.text = str(c["hata"]) if not str(c["hata"]).is_empty() else "Bağlandı: “%s”" % c["soz"], z):
+			a.text = "Deneniyor..."
+		else:
+			a.text = "Program başlatılamadı ya da bir cevap bekleniyor.", 17)
+	b.name = "ZekaDene"
+	o.item_selected.connect(func(i: int) -> void:
+		Ayar.koy("zeka", i)
+		yaz.call())
+
+
+func sohbet(k: Kisi, konusma: Array, yolla: Callable) -> void:
+	var v := _yeni("sohbet", Color(0, 0, 0, 0.3), 660)
+	Arac.yazi(v, "%s ile konuşuyorsun" % k.ad, 26, Arac.SARI)
+	_sohbet_kaydir = ScrollContainer.new()
+	_sohbet_kaydir.custom_minimum_size = Vector2(640, 230)
+	_sohbet_kaydir.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(_sohbet_kaydir)
+	_sohbet_liste = Arac.yazi(_sohbet_kaydir, "", 19)
+	_sohbet_liste.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sohbet_liste.custom_minimum_size.x = 620
+	sohbet_giris = LineEdit.new()
+	sohbet_giris.placeholder_text = "Yaz ve Enter'a bas"
+	sohbet_giris.max_length = 240
+	sohbet_giris.add_theme_font_size_override("font_size", 20)
+	sohbet_giris.keep_editing_on_text_submit = true
+	v.add_child(sohbet_giris)
+	sohbet_giris.text_submitted.connect(func(t: String) -> void:
+		if not Zeka.mesgul():
+			sohbet_giris.clear()
+			yolla.call(t))
+	Arac.yazi(v, "Bağlantı: %s   ·   Esc: kapat" % (Zeka.ADLAR[Zeka.secili()] if Zeka.secili() > 0 else "kapalı, hazır cevaplar (Ayarlar'dan aç)"), 14, Color("9aa6b8"))
+	sohbet_yaz(konusma)
+	sohbet_giris.grab_focus()
+
+
+func sohbet_yaz(konusma: Array) -> void:
+	if acik != "sohbet":
+		return
+	var l: Array[String] = []
+	for x: Array in konusma.slice(maxi(0, konusma.size() - 30)):
+		l.append("%s: %s" % [x[0], x[1]] if not str(x[0]).is_empty() else "(%s)" % x[1])
+	_sohbet_liste.text = "\n".join(l) if not l.is_empty() else "..."
+	_asagi_kaydir()
+
+
+func sohbet_bekle(ad: String) -> void:
+	if acik == "sohbet":
+		_sohbet_liste.text += "\n%s düşünüyor..." % ad
+		_asagi_kaydir()
+
+
+func _asagi_kaydir() -> void:
+	await get_tree().process_frame
+	if is_instance_valid(_sohbet_kaydir):
+		_sohbet_kaydir.scroll_vertical = 100000
+
+
+func olum(hastane: Callable, bitir: Callable) -> void:
+	var v := _yeni("olum", Color(0.02, 0.1, 0.05, 0.86), 640)
+	var b := Arac.yazi(v, "KÜL OLDUN", 60, Color("6dff9a"), 10)
+	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var a := Arac.yazi(v, "%s\nDoom seni gördü. Doom affetmez. (%d. kez)" % ["“DOOM SÜPÜRGEYİ GETİRSİN.”" if Durum.olum % 2 else "“DOOM BUGÜN İKİNCİ KEZ SÜPÜRÜYOR.”", Durum.olum], 20)
+	a.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	Arac.dugme(v, "Hastanede uyan (cep boşalır, %s)" % Veri.tl(int(Veri.denge["hastane_kurus"])), hastane, 21).grab_focus()
+	Arac.dugme(v, "Kül olarak kal, günü bitir", bitir, 21)
+
+
+func harita(o: Oyun) -> void:
+	var v := _yeni("harita", Color(0.05, 0.06, 0.1, 0.72))
+	Arac.yazi(v, "Mahalle haritası", 28, Arac.SARI)
+	var h := Harita.new()
+	h.o = o
+	v.add_child(h)
+	Arac.yazi(v, "M ya da Esc: kapat", 14, Color("9aa6b8"))
 
 
 func _izgara(v: VBoxContainer, sutun: int) -> GridContainer:
@@ -233,9 +348,7 @@ func album(geri: Callable) -> void:
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 30)
 	v.add_child(g)
-	for id: String in SONLAR:
-		if id == "bos":
-			continue
+	for id: String in sonlar():
 		var var_ := Durum.album.has(id)
 		Arac.yazi(g, "%s   %d puan" % [SONLAR[id][0], int(Durum.album[id])] if var_ else "? ? ?", 19, Color(SONLAR[id][2]).lightened(0.4) if var_ else Color("66748a")).custom_minimum_size.x = 350
 	Arac.dugme(v, "Geri", geri).grab_focus()

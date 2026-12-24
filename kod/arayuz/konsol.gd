@@ -16,7 +16,7 @@ func calistir(satir: String) -> String:
 	var a := " ".join(p.slice(1))
 	match p[0]:
 		"yardım", "yardim":
-			return "bar doldur|sıfırla|kalan · para 500 · itibar -50 · şüphe 80 · zarar 4000 · saat 21 · ışınla meyve|kasa|kapı|depo|müdür · cep biftek · şerefsizlik (hepsini işaretle) · son karakol"
+			return "bar doldur|sıfırla|kalan · para 500 · itibar -50 · şüphe 80 · zarar 4000 · saat 21 · ışınla meyve|kasa|kapı|depo|müdür|fırıncı|park|kale|taht|ev|durak|karakol|arka · cep biftek · şerefsizlik (hepsini işaretle) · son karakol"
 		"bar":
 			if a == "doldur":
 				for u: Dictionary in Veri.urunler:
@@ -48,7 +48,7 @@ func calistir(satir: String) -> String:
 			Durum.saat = float(a) * 60.0
 			return a + ".00"
 		"ışınla", "isinla":
-			var y := {"kasa": Vector3(-4, 0, 7), "kapı": Vector3(12, 0, 14), "depo": Vector3(-13, 0, -13), "müdür": Vector3(2, 0, -13.4), "danışma": Vector3(17.5, 0, 8.6)}
+			var y := {"kasa": Vector3(-4, 0, 7), "kapı": Vector3(12, 0, 14), "depo": Vector3(-13, 0, -13), "müdür": Vector3(2, 0, -13.4), "danışma": Vector3(17.5, 0, 8.6), "fırıncı": Vector3(-18, 0, 37), "park": Vector3(30, 0, 49), "kale": Vector3(0, 26, 158), "taht": Vector3(0, 26, 188), "ev": Vector3(14, 0, 91), "durak": Vector3(23, 0, 22.6), "karakol": Vector3(37, 0, 21), "arka": Vector3(-34, 0, 57)}
 			for r in Veri.reyonlar:
 				if r.to_lower().begins_with(a):
 					y[a] = (o.market.reyon_merkez[r] as Vector3) + Vector3(2.2, 0, 0)

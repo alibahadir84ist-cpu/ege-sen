@@ -111,13 +111,22 @@ func bosalt(p: Vector3, haric: Node = null) -> void:
 		elif k is Calisan and k != haric and (k as Calisan).gorev == "gorevli" and (k as Calisan).global_position.distance_to(p) < 4.5:
 			(k as Calisan).dur()
 			(k as Calisan).global_position = Vector3(6.6, 0, -16)
+		elif k is Mahalleli and k != haric and (k as Mahalleli).rol.is_empty() and (k as Kisi).global_position.distance_to(p) < 6.0:
+			(k as Mahalleli).dur()
+			(k as Mahalleli).isi = Mahalleli.Is.DUR
+			(k as Mahalleli).sure = 25.0
+			(k as Kisi).global_position = Vector3(-84 + randf() * 3.0, 0, 87)
+		elif k is Polis and k != haric and (k as Kisi).global_position.distance_to(p) < 6.0:
+			(k as Polis).dur()
+			(k as Polis).sure = 25.0
+			(k as Kisi).global_position = Vector3(84, 0, 87)
 
 
 ## Ege'yi bir noktanın karşısına koyup ona baktırır.
 func karsisina(p: Vector3, uzak := 1.5, yon := Vector3.BACK) -> void:
 	bosalt(p, bosaltma_haric)
 	var y := p + yon.normalized() * uzak
-	o.ege.isinlan(Vector3(y.x, 0.02, y.z))
+	o.ege.isinlan(Vector3(y.x, Mahalle.zemin(y) + 0.04 if y.z > 107.0 else 0.02, y.z))
 	await kareler(2)
 	bak(p)
 	await kareler(3)

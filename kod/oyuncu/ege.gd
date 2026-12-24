@@ -34,6 +34,9 @@ var _dondurme := Vector2.ZERO
 var _yakin := 0.62
 var kayma := 0.0
 var _kayma_yon := Vector3.ZERO
+var binek: Node3D = null         ## altındaki scooter
+var _binek_esya: Etkilesimli = null
+var oldu := false
 
 
 func _ready() -> void:
@@ -68,7 +71,7 @@ func _ready() -> void:
 	kamera = Camera3D.new()
 	kamera.fov = 72
 	kamera.near = 0.05
-	kamera.far = 160
+	kamera.far = 420 if Surum.pc() else 160
 	kol.add_child(kamera)
 	kamera.current = true
 	elde = MeshInstance3D.new()
@@ -134,6 +137,8 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 func _physics_process(dt: float) -> void:
+	if oldu:
+		return
 	if baygin > 0.0:
 		baygin -= dt
 		_govde.rotation.x = -PI * 0.48
@@ -163,14 +168,17 @@ func _hareket(dt: float) -> void:
 	if enerji <= 0.02:
 		enerji = 0.0
 	var h := float(dn["egilme_hizi"]) if egik else (float(dn["kosma"]) if _kosuyor else float(dn["yurume"]))
-	if _kosuyor:
+	if binek:
+		h = float(dn["scooter_hizi"])
+	if _kosuyor and binek == null:
 		h *= 1.0 - 0.22 * Durum.cep_dolu_yer() / float(dn["cep_yeri"])
 	var v := (global_basis * Vector3(d.x, 0, d.y)).normalized() * h if d.length() > 0.05 else Vector3.ZERO
 	if kayma > 0.0:
 		kayma -= dt
 		v = _kayma_yon * 5.0
-	velocity.x = lerpf(velocity.x, v.x, minf(dt * 12.0, 1.0))
-	velocity.z = lerpf(velocity.z, v.z, minf(dt * 12.0, 1.0))
+	var tut := 3.2 if binek else 12.0
+	velocity.x = lerpf(velocity.x, v.x, minf(dt * tut, 1.0))
+	velocity.z = lerpf(velocity.z, v.z, minf(dt * tut, 1.0))
 	if is_on_floor():
 		if serbest and Input.is_action_just_pressed("zipla") and not egik:
 			velocity.y = float(dn["ziplama"])
@@ -211,11 +219,13 @@ func _canlandir(dt: float) -> void:
 		a = "holding-both"
 	if _emote > 0.0 and h < 0.4:
 		return
+	if binek:
+		a = "holding-both"
 	if a != _son:
 		_son = a
 		_anim.play(a, 0.15)
 	_anim.speed_scale = clampf(h / (6.0 if a == "sprint" else 3.0), 0.8, 1.6) if a in ["sprint", "walk"] else 1.0
-	if h > 0.6 and is_on_floor():
+	if h > 0.6 and is_on_floor() and binek == null:
 		_adim += h * dt
 		if _adim > (2.3 if h > 4.2 else 1.6):
 			_adim = 0.0
@@ -403,6 +413,49 @@ func kamera_yer(icerde: bool) -> void:
 	else:
 		kol.rotation = Vector3.ZERO
 		_gorunum()
+
+
+func bin(e: Etkilesimli) -> void:
+	if binek:
+		return
+	_binek_esya = e
+	e.visible = false
+	e.collision_layer = 0
+	binek = MahalleKurucu.scooter_gorsel(self)
+
+
+func in_() -> void:
+	if binek == null:
+		return
+	binek.queue_free()
+	binek = null
+	if is_instance_valid(_binek_esya):
+		_binek_esya.global_position = Vector3(global_position.x, global_position.y, global_position.z) + onu() * 0.9
+		_binek_esya.reset_physics_interpolation()
+		_binek_esya.visible = true
+		_binek_esya.collision_layer = 4
+	_binek_esya = null
+
+
+## Doom'un ışını: çizgi film usulü küle döner.
+func kul_ol() -> void:
+	oldu = true
+	in_()
+	incelemeyi_birak()
+	elden_cikar()
+	velocity = Vector3.ZERO
+	_govde.visible = false
+	Efekt.parca(global_position + Vector3.UP, Color("2b2e33"), 90, 2.6, 0.07, 1.8, -5.0)
+	Efekt.parca(global_position + Vector3.UP, Color("6dff9a"), 40, 5.0, 0.05, 0.9, -2.0)
+	Efekt.leke(global_position, Color("2b2e33"), 1.1)
+	var t := kafa.create_tween()
+	t.tween_property(kafa, "position:y", 0.22, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+
+
+func diril() -> void:
+	oldu = false
+	_govde.visible = true
+	kafa.position.y = 1.56
 
 
 func bayil() -> void:

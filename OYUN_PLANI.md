@@ -13,7 +13,9 @@ Oyunun derdi şu: dürüst yol uzun ve sıkıcı, kestirme yol eğlenceli ve ris
 - Her suçun bir karşılığı, her kötü durumun bir çıkış yolu vardır. Oyuncu kilitlenmez.
 - Ton çizgi film komedisidir. Kan, silah ve insanlara vurma yok. Fırlatılan ürün kişiye değerse yalnızca söylenir.
 - Ege Şen'in kilosuyla dalga geçilmez. Adı `veri/denge.json` içindeki `karakter_adi` alanından değişir.
-- Markalar uydurmadır.
+- Markalar uydurmadır. Tek istisna Doktor Doom: Marvel'ın karakteridir, yapımcının isteğiyle hayran işi olarak girdi.
+- Mahalle, fırın, kale ve NPC zekâsı **yalnızca bilgisayar sürümünde** vardır (`Surum.pc()`). Telefon sürümü kapıdan çıkınca biter.
+- Doom'un öldürmesi de çizgi film usulüdür: kül olunur, kan yoktur.
 - Sayılar koda gömülmez, `veri/denge.json` içinde durur.
 
 ## 2. Tuşlar
@@ -42,6 +44,8 @@ Oyunun derdi şu: dürüst yol uzun ve sıkıcı, kestirme yol eğlenceli ve ris
 | V | Kamera değiştir |
 | 1, 2, 3 | El salla, dans et, alkışla |
 | 4 | Sahte bayılma |
+| M | Harita (bilgisayar) |
+| Y | Baktığın kişiyle yazış (bilgisayar) |
 | Esc | Duraklat |
 | F1 | Test konsolu |
 
@@ -57,7 +61,7 @@ Oyunun derdi şu: dürüst yol uzun ve sıkıcı, kestirme yol eğlenceli ve ris
 
 ## 4. Şerefsizlik sistemi
 
-- Oyunda 74 ayrı şerefsizlik var. Hepsi `veri/serefsizlikler.json` içinde: adı, ipucu, puanı, şüphesi, itibar etkisi, zararı ve duyulma mesafesi.
+- Bilgisayarda 139, telefonda 74 ayrı şerefsizlik var. Market `veri/serefsizlikler.json`, mahalle, fırın ve kale `veri/mahalle.json` içinde: adı, ipucu, puanı, şüphesi, itibar etkisi, zararı ve duyulma mesafesi.
 - Hedefe bakıp Z'ye basınca o ürüne, kişiye ya da eşyaya yapılabilecekler çıkar. Sık kullanılanların kendi tuşu da vardır.
 - İlk kez yapılan her şerefsizlik deftere işlenir. 12 saniye içinde yenisi yapılırsa puan x2, x3, en fazla x5 olur.
 - Aynı şeyi tekrarlamak az puan verir. Oyun yaratıcı olanı ödüllendirir.
@@ -66,12 +70,16 @@ Oyunun derdi şu: dürüst yol uzun ve sıkıcı, kestirme yol eğlenceli ve ris
 
 ## 5. Sonlar
 
-İlk uyan son oynanır, sıra yukarıdan aşağıdır.
+İlk uyan son oynanır, sıra yukarıdan aşağıdır. Bilgisayarda gün otobüs durağında, telefonda market kapısında biter.
 
 | Son | Nasıl olur |
 |---|---|
 | Karakol | Üçüncü yakalanma |
 | MyPiGross Kapandı | Zarar 5.000 TL |
+| Doom'un Gazabı | Doom'a yakalanıp kül olarak kalmak (bilgisayar) |
+| Mahalleden Sürgün | Mahallenin öfkesi 100 (bilgisayar) |
+| Fırının Çırağı | Emre Bayhan'a üç tepsi taşıyıp teklifi kabul etmek (bilgisayar) |
+| Doom'u Delirten | Kalede 10 çeşit şerefsizlik yapıp otobüse binmek (bilgisayar) |
 | Baş Şerefsiz | 40 farklı şerefsizlik yapıp çıkmak |
 | Müdür Ege | İtibar 80, müdürle konuşup teklifi kabul etmek |
 | İçeride Kaldı | Kapanışta hâlâ içeride olmak |
@@ -84,7 +92,7 @@ Oyunun derdi şu: dürüst yol uzun ve sıkıcı, kestirme yol eğlenceli ve ris
 
 Hiçbiri uymuyorsa Ege elini kolunu sallayarak çıkar, gün boş geçmiş sayılır ve oyuncu geri dönebilir.
 
-## 6. 250 mekanik
+## 6. 360 mekanik
 
 Durumları `ILERLEME.md` dosyasında.
 
@@ -363,7 +371,7 @@ Durumları `ILERLEME.md` dosyasında.
 
 ### Adım 22: Yaşayan market
 
-211. **Saat:** Market 09.00'da açılır, 22.00'de kapanır. Bir gün 15 dakika sürer.
+211. **Saat:** Market 09.00'da açılır, 22.00'de kapanır. Bir gün 15 dakika sürer. Bilgisayarda gün 25 dakika sürer.
 212. **Kapanış anonsu:** 21.45'te anons yapılır, ışıklar sırayla söner.
 213. **Elektrik kesintisi:** Ara sıra ışık gider, Ege el fenerini açar.
 214. **İndirim çılgınlığı:** Bir ürün 2 dakika yarı fiyatına düşer, herkes oraya koşar.
@@ -412,6 +420,140 @@ Durumları `ILERLEME.md` dosyasında.
 248. **Rekorlar ve son albümü:** En iyi skorlar ve görülen sonlar saklanır. Görülmeyen sonlar gölge olarak durur.
 249. **Erişilebilirlik:** Büyük yazı, renk körü dostu renkler, kamera sallantısını kapatma.
 250. **Öğretici:** İlk 2 dakikada tuşları oynatarak gösterir, istenirse atlanır.
+
+### Adım 26: Mahalle
+
+251. **Mahalleye çıkış:** Market kapısı sokağa açılır, gün bitmez. İki cadde, 18 ev, dükkânlar, park, karakol, hastane.
+252. **Trafik:** Sekiz araç şeritlerinde gider, önüne çıkana ve öndeki araca göre durur, bekleyince korna çalar.
+253. **Trafik ışığı:** Kavşakta ışık değişir, araçlar kırmızıda durur.
+254. **Otobüs durağı:** Gün artık buradan bitirilir: otobüse binince son gelir.
+255. **Harita:** M ile kuşbakışı harita: yerler, polisler ve Ege.
+256. **Zula:** Evine girince cepteki ganimet yatağın altına saklanır, yakalansan da gitmez.
+257. **Karanlık Cemal:** Arka sokaktaki adam ganimeti yüzde 70'ine satın alır.
+258. **Gece:** Saat 18.00'den sonra hava kararır, sokak lambaları yanar.
+259. **Scooter:** 25 TL'ye kiralanır, koşmaktan hızlıdır, E ile inilir.
+260. **Park:** Dilek çeşmesi, kurucu müdür heykeli, salıncak, güvercinler, banklar ve top sahası.
+
+### Adım 27: Mahalleliler ve polis
+
+261. **Mahalleli:** 12 kişi sokakları gezer; tavlacılar, simitçi, yolcular ve çocuklar yerindedir.
+262. **Polis:** İki polis devriye gezer. Şüphe 75'i geçince kovalar, izini kaybedince vazgeçer.
+263. **Karakol:** Mahallede yakalanan karakolun önüne bırakılır. Ceza ve üç hak kuralı aynıdır.
+264. **Mahallenin öfkesi:** Görülen her şerefsizlik öfkeyi artırır, zamanla ve iyilikle azalır.
+265. **Uçan terlik:** Teyzeler, öfke büyüyünce herkes terlik atar. İsabet ederse enerji düşer.
+266. **Çay molası:** Kahvede çay içince enerji dolar, 10 dakika geçer.
+267. **Dilek çeşmesi:** 1 TL atıp dilek tutulur.
+268. **Kayıp kedi Paşa:** Panodaki ilanın kedisini bulana 100 TL ve itibar.
+269. **Çöpü toplamak:** Devrilen çöp toplanınca itibar gelir, öfke azalır.
+270. **Mahalleden sürgün:** Öfke 100 olunca oyun bu sonla biter.
+
+### Adım 28-30: Mahalle şerefsizlikleri
+
+271. **Zile basıp kaçma:** Kapının yanındaki düğme çok davetkâr.
+272. **Postaları karıştırma:** Komşular birbirini daha iyi tanısın.
+273. **Bahçe cücesi kaçırma:** O da gezmek ister.
+274. **Çamaşırları pembeleme:** İpteki beyazlar çok sıkıcı.
+275. **Çöp kutusu devirme:** Kediler teşekkür edecek.
+276. **Hortumu açık bırakma:** Bahçeler susamış.
+277. **Çime yazı yazma:** Çim makinesi kalem gibidir.
+278. **Cama yumurta atma:** Kahvaltı servisi.
+279. **Araba alarmı öttürme:** Kaportaya hafifçe yaslan.
+280. **Egzoza patates sokma:** Pof!
+281. **Lastik indirme:** Fısss.
+282. **Cama “BENİ YIKA” yazma:** Toz da bir tuvaldir.
+283. **Sahte park cezası yazma:** Resmî görünsün yeter.
+284. **Trafik ışığını bozma:** Direğin yanındaki gri kutu.
+285. **Yolu konilerle kapatma:** Turuncu olan her şey resmîdir.
+286. **Yön tabelasını çevirme:** Kütüphaneyi arayanlar kaleyi bulsun.
+287. **Çeşmeye deterjan dökme:** Park köpük partisi ister.
+288. **Dilek paralarını toplama:** Dilekler sende kalsın, bozukluklar da.
+289. **Güvercinleri kaldırma:** Koş ve olacakları izle.
+290. **“Boyalıdır” yazısını sökme:** Çizgili pantolon modası.
+291. **Çocuğun salıncağını kapma:** Sıra senin (değil).
+292. **Heykele külah takma:** Kurucu müdürün başı üşüyor.
+293. **Topu çatıya atma:** Çocuklar yukarı baksın.
+294. **Tavla taşlarını karıştırma:** Tam da mars oluyordu.
+295. **Çaya tuz atma:** Şeker de beyaz, tuz da.
+296. **“Hat iptal oldu” deme:** Durakta bekleyen saflar.
+297. **İpe bağlı para bırakma:** Eğilsinler, çek.
+298. **Scooter kaçırma:** Kiralamak zorunda mısın?
+299. **Simitçiden simit aşırma:** Başka yere baktığı an.
+300. **Karakola 20 pizza söyleme:** Köşedeki telefon kulübesi.
+301. **Polisin şapkasını kapma:** Arkadan yaklaş.
+302. **Polis arabasının sirenini açma:** Mavi ışık bedava.
+303. **Yanlış adres tarifi:** “Dağdan düz çık, sağda”.
+304. **Sahte su kesintisi ilanı:** Kovalar hazır mı?
+305. **Kedi ordusu kurma:** Kedilere ne fısıldarsan fısılda.
+
+### Adım 31-32: Emre Bayhan'ın fırınındaki şerefsizlikler
+
+306. **Tezgâhtan simit çalma:** Emre arkasını dönünce.
+307. **Simidi ısırıp geri koyma:** Kalite kontrol.
+308. **Hamura bütün mayayı boca etme:** Bir paket yetmez.
+309. **Fırını 900 dereceye açma:** Daha hızlı pişer.
+310. **Tuzla şekeri değiştirme:** İkisi de beyaz, kim bilecek.
+311. **Un çuvalını patlatma:** Kar yağsın.
+312. **Susamı yere dökme:** Her tanesi minik bir paten.
+313. **Emre'nin oklavasını saklama:** Kovalayacak bir şeyi kalmasın.
+314. **Börek tepsisini devirme:** Kat kat yerde.
+315. **Fırının kasasından bozukluk alma:** Emre arkasını dönünce.
+316. **Tabelanın harfini düşürme:** Bir harf çok şey değiştirir.
+317. **Veresiye defterini karıştırma:** Herkes herkese borçlu olsun.
+318. **Pastaya yüz gömme:** Üstünde “Mutlu Yıllar” yazıyor.
+319. **Emre'nin şapkasına un doldurma:** Selam verince görür.
+320. **“KAPALI” levhasını çevirme:** Fırında tatil ilanı.
+
+### Adım 33: Emre Bayhan
+
+321. **Emre Bayhan Fırını:** İçine girilen fırın: taş ocaklar, tezgâh, vitrin. Emre tezgâhta durur, arada ocağa döner.
+322. **Oklavayla kovalama:** İki kez görülen kovalanır. Yakalanan kafasına un yer, 50 TL öder, kapı önüne konur.
+323. **Kovulma:** Kovulan 45 saniye içinde dönerse Emre yine kovalar. Özür dileyince affeder.
+324. **Tepsi işi:** Ocaktan tezgâha tepsi taşımak 30 TL ve Emre'nin gönlünü kazandırır.
+325. **Fırının çırağı:** Üç tepsiden sonra Emre çıraklık teklif eder, kabul edilirse bu son gelir.
+
+### Adım 34: Doktor Doom'un kalesi
+
+326. **Dağ yolu:** Mahallenin sonundan başlayan virajlı yol kaleye çıkar.
+327. **Kale:** Surlar, kuleler, avlu ve taht odası.
+328. **Doom'un günü:** Tahtında uyur, uyanınca kaleyi gezer, gürültüye gider. Uyurken yanından geçilir.
+329. **Doom affetmez:** Doom görürse anında küle çevirir. Kaçma şansı yoktur; arkasından, sütun ve fıçı arkasından geçmek gerekir.
+330. **Hastane:** Küllerden hastanede uyanılır, cep ve 100 TL gider. İstenirse gün Doom'un Gazabı sonuyla biter.
+331. **Doombotlar:** Üç robot nöbet tutar, görünce bağırıp Doom'u çağırır.
+332. **Fıçıya saklanma:** Avludaki turşu fıçılarına girilir.
+333. **Doom maskesi:** Takınca 40 saniye Doom Ege'yi ikizi sanır.
+
+### Adım 35: Kaledeki şerefsizlikler
+
+334. **Doom'un ziline basıp kaçma:** Kaç, ama gerçekten kaç.
+335. **Portreye bıyık çizme:** Zaten bir şey eksikti.
+336. **Doom'un tahtına oturma:** Rahat mı diye bakıyordum.
+337. **Tahta osuruk yastığı koyma:** Bir sonraki oturuşta.
+338. **Pelerini pembe yıkama:** 60 derecede, kırmızı çorapla.
+339. **Yedek maskeyi çalma:** Takınca robotlar selam durur.
+340. **Doom'un kurabiyelerini yeme:** Kavanozda “DOKUNAN YANAR” yazıyor.
+341. **Kaleye market bayrağı çekme:** MyPiGross burada da şube açtı.
+342. **Mancınıkla karpuz atma:** Nişan alınmış zaten.
+343. **Doombot'u dans moduna alma:** Sırtındaki düğme.
+344. **Kırmızı düğmeye basma:** Üstünde “ASLA” yazıyor.
+345. **Doom'un hazinesini tırtıklama:** Bir avuçtan kim ne anlar.
+346. **Doom heykeline poşet geçirme:** Poşet ister misiniz?
+347. **Doom'un günlüğünü hoparlörden okuma:** “Sevgili günlük, bugün yine yalnızım”.
+348. **Kazana ketçap dökme:** Plan sosu tutmadı.
+
+### Adım 36: NPC zekâsı ve tamamlayıcılar
+
+349. **Claude ya da Codex:** Ayarlarda NPC zekâsı seçilir: Kapalı, Claude, Codex. API anahtarı istenmez, bilgisayardaki program ve hesap kullanılır.
+350. **Bağlantıyı dene:** Düğme bağlantıyı yoklar, sorunu düz Türkçe söyler.
+351. **Yazışma:** Birine bakıp Y'ye basınca yazarak konuşulur. Cevap pencerede ve başının üstünde görünür.
+352. **Kişilikler:** Herkesin kendi karakteri vardır, o anki itibarını ve yaptıklarını bilir.
+353. **Söz dinleyen NPC:** Cevaba göre affeder, şüphelenir, ikram eder, sır verir, kovalar. Yalnızca oyunun izin verdiklerini, günde bir kez.
+354. **Kapalı araçlar:** Programlar dosya, komut, tarayıcı ve bilgisayar kullanma araçları kapalı açılır. Yazılan metin komuta karışmaz.
+355. **Hazır cevaplar:** Bağlantı kapalı ya da bozuksa hazır cevaplarla konuşulur.
+356. **Doom'u delirten:** Kalede 10 çeşit şerefsizlik yapıp eve dönenin sonu.
+357. **Mahallenin sesleri:** Çeşme, güvercinler, kornalar ve satıcılar.
+358. **Yer adı:** Ekranda bulunulan yer, kalede Doom'un uyanık olup olmadığı yazar.
+359. **Kapıda kıl payı:** Güvenlikten kaçıp ganimetle sokağa çıkmak Kıl Payı sonunu açar.
+360. **Mahallenin kaydı:** Zula, öfke, ölüm sayısı ve Emre'nin dostluğu kayda girer.
 
 ## 7. Bekleyen fikirler
 

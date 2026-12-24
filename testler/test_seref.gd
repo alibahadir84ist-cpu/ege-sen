@@ -623,7 +623,7 @@ var _toplam := {}
 func hepsi() -> void:
 	var yok: Array = []
 	for t: Dictionary in Veri.serefsizlikler:
-		if not _gorulen.has(t["id"]):
+		if not t.has("yer") and not _gorulen.has(t["id"]):   # mahallenin şerefsizlikleri test_mahalle içinde
 			yok.append(t["id"])
 	esit(yok, [], "74 şerefsizliğin hepsi testte yapıldı")
 

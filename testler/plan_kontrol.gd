@@ -2,7 +2,7 @@ extends SceneTree
 ## MyPiGross plan kontrolü. Çalıştırma: godot --headless --path . --script res://testler/plan_kontrol.gd
 ## Hiçbir dosyayı değiştirmez. Her şey tamamsa çıkış kodu 0, eksik varsa 1.
 
-const MEKANIK := 250
+const MEKANIK := 360
 const EN_AZ_URUN := 100
 const EN_AZ_REYON := 12
 var eksik: Array[String] = []

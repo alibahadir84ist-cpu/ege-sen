@@ -6,6 +6,12 @@ const BASLANGIC := Vector3(12, 0.05, 13.2)
 const MODELLER := ["character-female-a", "character-male-a", "character-female-c", "character-male-b", "character-female-d", "character-male-e", "character-female-f", "character-male-g", "character-female-e", "character-male-d"]
 
 var market: Market
+var mahalle: Mahalle           ## yalnızca bilgisayar sürümünde
+var tepsi_elde := false
+var sohbet_kisi: Kisi
+var _konusma: Array = []
+var _verilen := {}
+var _cikis_yazisi := false
 var ege: Ege
 var hud: Hud
 var seref: SerefIsleri
@@ -60,13 +66,18 @@ func _ayar_degisti() -> void:
 # --- kurulum
 
 func _kur() -> void:
-	for n: Node in [_dokun, hud, seref, ege, market]:
+	Zeka.birak()
+	_konusma.clear()
+	_verilen.clear()
+	tepsi_elde = false
+	for n: Node in [_dokun, hud, seref, ege, mahalle, market]:
 		if is_instance_valid(n):
 			n.free()
 	Efekt.temizle()
 	Suc.sifirla()
 	bitti = false
 	_dusuk_uyari = false
+	_cikis_yazisi = false
 	remove_meta("kaos") if has_meta("kaos") else null
 	_afisler.clear()
 	market = Market.new()
@@ -81,6 +92,15 @@ func _kur() -> void:
 	seref.market = market
 	seref.ege = ege
 	add_child(seref)
+	if Surum.pc():
+		mahalle = Mahalle.new()
+		mahalle.market = market
+		mahalle.process_mode = Node.PROCESS_MODE_PAUSABLE
+		add_child(mahalle)
+		seref.mahalle = mahalle
+		_uzakta_gizle()
+		for k: String in mahalle.esyalar:
+			(mahalle.esyalar[k] as Etkilesimli).eylem = seref.kullan
 	for k: String in market.esyalar:
 		var e: Etkilesimli = market.esyalar[k]
 		if not e.eylem.is_valid():
@@ -112,6 +132,17 @@ func _kur() -> void:
 	_ayar_degisti()
 	market.isaretleri_yenile()
 	_afis_kontrol()
+
+
+## Marketin küçük eşyaları sokağın öbür ucundan zaten seçilmez, çizilmesin.
+func _uzakta_gizle() -> void:
+	for n in market.find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		if g.visibility_range_end <= 0.0 and g.get_aabb().get_longest_axis_size() * g.global_basis.get_scale().x < 3.0:
+			g.visibility_range_end = 38.0
+	for l in market.isiklar:
+		l.distance_fade_enabled = true
+		l.distance_fade_begin = 45.0
 
 
 func _kisiler() -> void:
@@ -185,6 +216,10 @@ func fare(yakala: bool) -> void:
 
 ## Konsolda yazı kutusu Esc'i yuttuğu için onu önce burada yakala.
 func _input(e: InputEvent) -> void:
+	if pencere and pencere.acik == "sohbet" and not e.is_echo() and e.is_action_pressed("duraklat"):
+		_kapat()
+		get_viewport().set_input_as_handled()
+		return
 	if pencere and pencere.acik == "konsol" and not e.is_echo() and (e.is_action_pressed("duraklat") or e.is_action_pressed("konsol")):
 		_kapat()
 		get_viewport().set_input_as_handled()
@@ -211,6 +246,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		_ac(pencere.urun_defteri)
 	elif e.is_action_pressed("liste"):
 		_ac(pencere.liste_cep)
+	elif e.is_action_pressed("harita") and mahalle:
+		_ac(pencere.harita.bind(self))
+	elif e.is_action_pressed("yazis") and mahalle:
+		yazis()
 	elif e.is_action_pressed("kamera"):
 		ege.kamera_degis()
 	elif ege.dolapta:
@@ -260,9 +299,9 @@ func _oyun_girisi(e: InputEvent) -> void:
 
 func _pencere_girisi(e: InputEvent) -> void:
 	var p := pencere.acik
-	if p in ["ana", "son", "secim"]:
+	if p in ["ana", "son", "secim", "sohbet", "olum"]:
 		return
-	if e.is_action_pressed("duraklat") or p == "seref" and e.is_action_pressed("seref_defter") or p == "urun" and e.is_action_pressed("defter") or p == "liste" and e.is_action_pressed("liste") or p == "konsol" and e.is_action_pressed("konsol"):
+	if e.is_action_pressed("duraklat") or p == "seref" and e.is_action_pressed("seref_defter") or p == "urun" and e.is_action_pressed("defter") or p == "liste" and e.is_action_pressed("liste") or p == "konsol" and e.is_action_pressed("konsol") or p == "harita" and e.is_action_pressed("harita"):
 		if oynaniyor:
 			_kapat()
 		get_viewport().set_input_as_handled()
@@ -300,6 +339,9 @@ func _emote(i: int) -> void:
 
 
 func _kullan() -> void:
+	if ege.binek:
+		ege.in_()
+		return
 	if ege.incelenen:
 		ege.incelemeyi_birak()
 		return
@@ -372,14 +414,18 @@ func _kasada_ode(k: Kasa) -> void:
 func _physics_process(dt: float) -> void:
 	if not oynaniyor or bitti or get_tree().paused:
 		return
-	Durum.saat += dt * (float(Veri.denge["kapanis_dakika"]) - float(Veri.denge["acilis_dakika"])) / float(Veri.denge["gun_saniye"])
+	Durum.saat += dt * (float(Veri.denge["kapanis_dakika"]) - float(Veri.denge["acilis_dakika"])) / float(Veri.denge["pc_gun_saniye" if Surum.pc() else "gun_saniye"])
 	var kapanis := float(Veri.denge["kapanis_dakika"])
 	if not _dusuk_uyari and Durum.saat > kapanis - 15.0:
 		_dusuk_uyari = true
 		seref.anons("Sayın müşterilerimiz, 15 dakika içinde kapatıyoruz.")
 		Ses.muzik("kapanis")
 	if Durum.saat >= kapanis:
-		bitir("iceride")
+		if disarida():
+			seref.anons("MyPiGross kapandı. Son otobüs kalkıyor!")
+			bitir(son_sec())
+		else:
+			bitir("iceride")
 		return
 	otomatik_kayit -= dt
 	if otomatik_kayit <= 0.0:
@@ -417,18 +463,25 @@ func _kapi_kontrol() -> void:
 		for g: Guvenlik in seref.guvenlikler():
 			if g.isi != Guvenlik.Is.OYALAN:
 				g.kovala()
-	if p.z > 19.8:
+	if p.z > 19.8 and mahalle == null:
 		bitir(son_sec())
+	elif p.z > 19.8 and not _cikis_yazisi:
+		_cikis_yazisi = true
+		seref.de("Mahalleye çıktın. Günü bitirmek için otobüs durağına git (sağda). Harita: M", Color("ffe9a8"))
+	if mahalle and p.z > 19.0 and p.z < 24.0 and Durum.ganimet() > 0 and seref.guvenlikler().any(func(g: Guvenlik) -> bool: return g.kovaliyor()):
+		Durum.kacis = true
 
 
 func kovalaniyor() -> bool:
-	return seref.guvenlikler().any(func(g: Guvenlik) -> bool: return g.kovaliyor())
+	return seref.guvenlikler().any(func(g: Guvenlik) -> bool: return g.kovaliyor()) or get_tree().get_nodes_in_group("polis").any(func(g: Polis) -> bool: return g.kovaliyor())
 
 
 ## Kapıdan çıkınca hangi son?
 func son_sec() -> String:
 	var g := Durum.ganimet()
-	if g > 0 and kovalaniyor():
+	if Durum.yer_cesidi("kale") >= int(Veri.denge["kale_belasi"]):
+		return "doom_belasi"
+	if g > 0 and (kovalaniyor() or Durum.kacis):
 		return "kil_payi"
 	if g >= int(Veri.denge["usta_ganimet_kurus"]) and Durum.yakalanma == 0:
 		return "usta_hirsiz"
@@ -455,7 +508,7 @@ func bitir(id: String) -> void:
 	Durum.kayit_sil()
 	hud.visible = false
 	fare(false)
-	Ses.cal("basari" if id not in ["karakol", "kapandi", "bos"] else "kasa_hata")
+	Ses.cal("basari" if id not in ["karakol", "kapandi", "bos", "doom", "surgun"] else "kasa_hata")
 	get_tree().paused = true
 	pencere.son(id, yeni_oyun, func() -> void:
 		pencere.kapat()
@@ -480,10 +533,254 @@ func ege_yakalandi() -> void:
 		return
 	Durum.para_ekle(-int(Veri.denge["ceza_kurus"]))
 	Durum.suphe_ekle(-100.0)
-	ege.isinlan(Vector3(4, 0.05, -14.6), PI)
+	Durum.kacis = false
+	var karakol := disarida()
+	if karakol:
+		Durum.saat += 20.0
+		ege.in_()
+		ege.isinlan(Mahalle.KARAKOL + Vector3(-3.0, 0.05, 1.0), PI)
+	else:
+		ege.isinlan(Vector3(4, 0.05, -14.6), PI)
+	for g: Polis in get_tree().get_nodes_in_group("polis"):
+		g.isi = Polis.Is.DEVRIYE
 	for g: Guvenlik in seref.guvenlikler():
 		g.isi = Guvenlik.Is.DEVRIYE
 	seref.de("Yakalandın! Cepler boşaldı, %s ceza. (%d/3)" % [Veri.tl(int(Veri.denge["ceza_kurus"])), Durum.yakalanma], Color("ff8f80"))
+
+
+func disarida() -> bool:
+	return mahalle != null and ege.global_position.z > 18.6
+
+
+# --- mahalle
+
+func durak() -> void:
+	var g := Durum.ganimet()
+	_ac(pencere.secim.bind("Otobüs geldi. Binersen gün biter.\nGanimet: %s   ·   Mahallenin öfkesi: %d/100" % [Veri.tl(g), int(Durum.ofke)], [
+		["Bin, günü bitir", func() -> void:
+			_kapat()
+			bitir(son_sec())], ["Kal, daha işim var", _kapat]]))
+
+
+## Evde saklanan ganimet yakalanınca gitmez.
+func zula() -> void:
+	if Durum.cep.is_empty():
+		seref.de("Zulada %d ürün var. Cebin boş, saklayacak bir şey yok." % Durum.zula.size())
+		return
+	for c: Dictionary in Durum.cep:
+		c["etiketli"] = false
+		Durum.zula.append(c)
+		(market.urunler[c["id"]] as Urun).rafa_don()
+	seref.de("%d ürün yatağın altında. Artık kimse alamaz. Zula: %d ürün" % [Durum.cep.size(), Durum.zula.size()], Color("b8f5c4"))
+	Durum.cep = []
+	Ses.cal("doorClose_1", ege.global_position)
+	Olay.cep_degisti.emit()
+
+
+func karaborsa_sat(k: Kisi) -> void:
+	var l: Array = Durum.cep + Durum.zula
+	if l.is_empty():
+		k.soyle("Emanet yoksa muhabbet de yok. Pşşt.", 3.0)
+		return
+	var t := 0
+	for c: Dictionary in l:
+		t += int(int(c["deger"]) * float(Veri.denge["karaborsa_orani"]))
+	_ac(pencere.secim.bind("Karanlık Cemal: “%d parça mal... %s veririm. Soru sormam, sen de sorma.”" % [l.size(), Veri.tl(t)], [
+		["Sat (%s)" % Veri.tl(t), func() -> void:
+			for c: Dictionary in Durum.cep:
+				(market.urunler[c["id"]] as Urun).rafa_don()
+			Durum.cep = []
+			Durum.zula = []
+			Durum.para_ekle(t)
+			Durum.kasa_nakit += t
+			Ses.cal("handleCoins", ege.global_position)
+			Olay.cep_degisti.emit()
+			_kapat()
+			k.soyle("Seni hiç görmedim. Sen de beni.", 3.0)], ["Vazgeç", _kapat]]))
+
+
+func tepsi_koy() -> void:
+	if not tepsi_elde:
+		seref.de("Buraya sıcak tepsi konur. Ocağın önünden al.")
+		return
+	tepsi_elde = false
+	Durum.emre_dost += 1
+	Durum.para_ekle(3000)
+	Durum.ofke_ekle(-6.0)
+	Suc.iyilik("Emre Bayhan'a yardım etti", 4)
+	mahalle.emre.kizginlik = 0.0
+	mahalle.emre.soyle(["Eline sağlık! Al şu 30 lirayı.", "Bak ne güzel, çalmadan da oluyormuş.", "Sende fırıncı bileği var evlat."].pick_random(), 3.5)
+	Ses.cal("firin_zili", ege.global_position)
+	var g: Node3D = (mahalle.esyalar["tepsi"] as Etkilesimli).bilgi["govde"]
+	seref.bekle(6.0, func() -> void: g.visible = true)
+
+
+func emre_konus(e: Emre) -> void:
+	var n := Durum.emre_dost
+	var l: Array = []
+	if n >= int(Veri.denge["cirak_tepsi"]) and Durum.itibar > -20:
+		l.append(["Teklifi kabul et: fırının çırağı ol", func() -> void:
+			_kapat()
+			bitir("cirak")])
+	l.append(["Yardım edeyim mi?", func() -> void:
+		_kapat()
+		e.soyle("Ocağın önündeki tepsiyi al, tezgâhtaki kırmızı örtüye koy. (%d/%d)" % [n, int(Veri.denge["cirak_tepsi"])], 4.5)])
+	l.append(["Bir simit alabilir miyim?", func() -> void:
+		_kapat()
+		e.soyle("Afiyet olsun, bu benden!" if Durum.bar_dolu() else "Önce MyPiGross'ta 120 ürüne bak. Mahalle kuralı, ben koymadım.", 4.0)
+		if Durum.bar_dolu():
+			ege.enerji = 1.0])
+	l.append(["Özür dile", func() -> void:
+		_kapat()
+		e.kizginlik = 0.0
+		e.kovuldu = 0.0
+		e.soyle("Özrün kabul. Ama ellerini görebileceğim bir yerde tut.", 3.5)])
+	l.append(["Hiç, kokuya geldim", _kapat])
+	var s := "%s: “Evlat, üç gündür... yani üç tepsidir bana yardım ediyorsun. Bu fırın bir gün senin olabilir.”" % e.ad if l.size() > 4 else ("%s: “Sen yine mi geldin?! Oklavam nerede?”" % e.ad if e.kizginlik > 40.0 else "%s: “Hoş geldin! Simit yeni çıktı.”" % e.ad)
+	_ac(pencere.secim.bind(s, l))
+
+
+## Doom gördü. Kaçış yok.
+func doom_oldur(d: Doom) -> void:
+	if bitti or ege.oldu:
+		return
+	ege.dolaptan_cik()
+	ege.kilitli = true
+	Durum.olum += 1
+	var a := d.global_position + Vector3.UP * 2.0
+	var b := ege.global_position + Vector3.UP * 1.1
+	var n := MeshInstance3D.new()
+	var k := CylinderMesh.new()
+	k.top_radius = 0.09
+	k.bottom_radius = 0.09
+	k.height = maxf(a.distance_to(b), 0.1)
+	k.material = Doku.isik("6dff9a", 9.0)
+	n.mesh = k
+	mahalle.add_child(n)
+	n.global_position = (a + b) * 0.5
+	n.global_basis = Basis(Quaternion(Vector3.UP, (b - a).normalized()))
+	Ses.cal("g_carpma_1", null, 6.0, 0.5)
+	Ses.cal("tatbikat_alarmi", null, -4.0, 0.5)
+	ege.kul_ol()
+	var t := n.create_tween()
+	t.tween_property(n, "scale", Vector3(0.05, 1, 0.05), 0.5)
+	t.tween_callback(n.queue_free)
+	seref.bekle(1.5, func() -> void:
+		if not bitti:
+			_ac(pencere.olum.bind(_hastane, func() -> void:
+				ege.diril()
+				_kapat()
+				bitir("doom"))))
+
+
+func _hastane() -> void:
+	ege.diril()
+	_kapat()
+	for c: Dictionary in Durum.cep:
+		(market.urunler[c["id"]] as Urun).rafa_don()
+	Durum.cep = []
+	Durum.para_ekle(-int(Veri.denge["hastane_kurus"]))
+	Durum.saat += 30.0
+	Durum.suphe_ekle(-100.0)
+	mahalle.kilik = 0.0
+	mahalle.doom.uyu()
+	ege.isinlan(Mahalle.HASTANE + Vector3.UP * 0.05, 0.0)
+	Olay.cep_degisti.emit()
+	seref.de("Doktorlar seni bir kavanozdan geri topladı. Kül tablosu parası: %s" % Veri.tl(int(Veri.denge["hastane_kurus"])), Color("ffb3a8"))
+
+
+# --- yazışma: NPC'ler Claude ya da Codex'e bağlıysa onlarla, değilse hazır cevaplarla
+
+func yazis() -> void:
+	var h := seref.hedef()
+	if not h is Kisi or ege.incelenen:
+		seref.de("Yazışmak için birine bak ve Y'ye bas.")
+		return
+	if h is Doom and mahalle.kilik <= 0.0:
+		return
+	if h != sohbet_kisi:
+		_konusma.clear()
+	sohbet_kisi = h
+	(h as Kisi).don(ege.global_position, 1.0, 60.0)
+	_ac(pencere.sohbet.bind(sohbet_kisi, _konusma, _soyle))
+
+
+func _soyle(metin: String) -> void:
+	metin = metin.strip_edges().left(240)
+	if metin.is_empty() or Zeka.mesgul() or not is_instance_valid(sohbet_kisi):
+		return
+	_konusma.append([Durum.lakap(), metin])
+	pencere.sohbet_yaz(_konusma)
+	var k := sohbet_kisi
+	if Zeka.secili() > 0:
+		var son := _konusma.slice(maxi(0, _konusma.size() - 8)).map(func(x: Array) -> String: return "%s: %s" % [x[0], x[1]])
+		if Zeka.sor(Zeka.kimlik_metni(k), "\n".join(son) + "\n%s:" % k.ad, _cevap.bind(k)):
+			pencere.sohbet_bekle(k.ad)
+			return
+	_cevap(Zeka.hazir(metin), k)
+
+
+func _cevap(c: Dictionary, k: Kisi) -> void:
+	if not is_instance_valid(k):
+		return
+	var hata := str(c.get("hata", ""))
+	if not hata.is_empty():
+		_konusma.append(["", hata])
+		c = Zeka.hazir(str(_konusma[maxi(0, _konusma.size() - 2)][1]))
+	_konusma.append([k.ad, str(c["soz"])])
+	k.soyle(str(c["soz"]), 6.0)
+	k.duygu(Zeka.DUYGULAR.get(c["duygu"], "dots3"))
+	if pencere.acik == "sohbet":
+		pencere.sohbet_yaz(_konusma)
+	npc_eylem(k, str(c["eylem"]))
+
+
+## Yapay zekâ yalnızca bu listeden seçebilir. Her biri kişi başına günde bir kez işler, satın alma kuralına dokunamaz.
+func npc_eylem(k: Kisi, eylem: String) -> bool:
+	var anahtar := "%d_%s" % [k.get_instance_id(), eylem]
+	if eylem == "yok" or not k.eylemler().has(eylem) or _verilen.has(anahtar):
+		return false
+	_verilen[anahtar] = true
+	match eylem:
+		"affet":
+			Durum.suphe_ekle(-35.0)
+			Durum.ofke_ekle(-12.0)
+			if k is Emre:
+				(k as Emre).kizginlik = 0.0
+				(k as Emre).kovuldu = 0.0
+			seref.de("%s gönlünü aldı." % k.ad, Color("b8f5c4"))
+		"supheli":
+			Durum.suphe_ekle(20.0)
+			seref.de("%s senden şüphelendi." % k.ad, Color("ffb3a8"))
+		"hediye":
+			ege.enerji = 1.0
+			k.set_meta("ikram", true)
+			k.set("_hediye", true)
+			Ses.cal("chop", ege.global_position)
+			seref.de("%s sana yiyecek ikram etti." % k.ad, Color("b8f5c4"))
+		"sir":
+			seref.de(_sir(), Color("ffe9a8"))
+		"kac":
+			(k as Mahalleli).kac()
+		"polis":
+			mahalle.polis_cagir(ege.global_position)
+			Durum.suphe_ekle(25.0)
+		"kovala":
+			(k as Polis).kovala()
+		"kov":
+			(k as Emre).kovala()
+		"oldur":
+			(k as Doom).mh.kilik = 0.0
+			(k as Doom).oldur(ege)
+	return true
+
+
+func _sir() -> String:
+	var l := ["Doom şu an %s." % ("tahtında uyuyor" if mahalle.doom.uyuyor() else "kalede dolaşıyor"), "Kayıp kedi Paşa arka sokağın en dibinde."]
+	var y := Veri.serefsizlikler.filter(func(t: Dictionary) -> bool: return not Durum.yapilan.has(t["id"]))
+	if not y.is_empty():
+		l.append("Denenmemiş bir şerefsizlik: “%s”" % y.pick_random()["ipucu"])
+	return "Sır: " + str(l.pick_random())
 
 
 func mudur_konus(m: Calisan) -> void:

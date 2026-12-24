@@ -27,7 +27,7 @@ func salon() -> void:   # M31 M34 M35
 	dogru(o.market.kasalar.all(func(k: Kasa) -> bool: return k.kasiyer != null and k.isik != null), "kasiyer ve ışıklı tabela")
 	var q := PhysicsRayQueryParameters3D.create(Vector3(-6, 1.5, 15), Vector3(-6, 1.5, 21), 1)
 	dogru(not o.market.get_world_3d().direct_space_state.intersect_ray(q).is_empty(), "vitrin camından geçilmez")
-	var araba := o.market.get_children().filter(func(n: Node) -> bool: return n is Node3D and (n as Node3D).global_position.z > 26 and (n as Node3D).global_position.z < 32).size()
+	var araba := o.mahalle.trafik.arabalar.size()
 	dogru(araba >= 6, "sokakta arabalar geçer (%d)" % araba)
 
 
@@ -165,8 +165,11 @@ func devriye() -> void:   # M184
 	g.isi = Guvenlik.Is.DEVRIYE
 	g.sure = 0.0
 	var p := g.global_position
-	await saniye(6.0)
-	dogru(g.global_position.distance_to(p) > 2.0, "devriye gezer")
+	var uzak := 0.0
+	for i in 16:   # köşeye gidip dönebilir, yol boyunca ölç
+		await saniye(0.5)
+		uzak = maxf(uzak, g.global_position.distance_to(p))
+	dogru(uzak > 2.0, "devriye gezer (%.1f m)" % uzak)
 	Olay.gurultu.emit(g.global_position + Vector3(4, 0, 0), 12.0)
 	esit(g.isi, Guvenlik.Is.BAK, "gürültüye bakmaya gider")
 
@@ -187,7 +190,7 @@ func liste() -> void:   # M191 M201
 func saat() -> void:   # M211
 	Durum.saat = 540.0
 	await saniye(5.0)
-	dogru(absf(Durum.saat - 540.0 - 5.0 * 780.0 / 900.0) < 0.6, "gün 15 dakikada geçer")
+	dogru(absf(Durum.saat - 540.0 - 5.0 * 780.0 / 1500.0) < 0.6, "bilgisayarda gün 25 dakikada geçer")
 	esit(Durum.saat >= 540.0, true, "09.00'da açılır")
 
 
@@ -240,7 +243,7 @@ func menu() -> void:   # M241 M242 M245
 	o.pencere.ayarlar(func() -> void: pass)
 	await kareler(2)
 	esit(o.pencere.find_children("*", "HSlider", true, false).size(), 3, "müzik, efekt ve fare ayarı")
-	esit(o.pencere.find_children("*", "OptionButton", true, false).size(), 1, "görüntü kalitesi ayarı")
+	esit(o.pencere.find_children("*", "OptionButton", true, false).size(), 2, "görüntü kalitesi ve NPC zekâsı ayarı")
 	Ayar.koy("fare", 2.0)
 	dogru(absf(o.ege.fare - 0.0044) < 0.0001, "fare hızı hemen değişir")
 	Ayar.koy("fare", 1.0)
@@ -268,4 +271,4 @@ func album() -> void:   # M248
 	o.pencere.album(func() -> void: pass)
 	await kareler(2)
 	var y := o.pencere.find_children("*", "Label", true, false).map(func(x: Label) -> String: return x.text)
-	dogru(y.count("? ? ?") == 10, "görülmeyen 10 son gölge olarak durur")
+	dogru(y.count("? ? ?") == 14, "görülmeyen 14 son gölge olarak durur")

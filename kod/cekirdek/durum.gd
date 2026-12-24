@@ -26,6 +26,12 @@ var iade_sayisi := 0
 var iyilik := 0
 var odendi := false
 var kasa_nakit := 0
+var zula: Array = []      ## evde saklanan ganimet (yalnızca bilgisayar sürümü)
+var ofke := 0.0           ## mahallenin öfkesi, 100 olunca sürgün
+var olum := 0             ## Doom kaç kez kül etti
+var emre_dost := 0        ## Emre Bayhan'a yapılan yardımlar
+var kacis := false        ## marketten kovalanırken çıktı
+var kedi_bulundu := false
 var album := {}
 
 
@@ -59,6 +65,12 @@ func sifirla() -> void:
 	iyilik = 0
 	odendi = false
 	kasa_nakit = 0
+	zula = []
+	ofke = 0.0
+	olum = 0
+	emre_dost = 0
+	kacis = false
+	kedi_bulundu = false
 
 
 # --- bar ve satın alma kilidi
@@ -171,9 +183,20 @@ func cebe_koy(id: String) -> bool:
 
 func ganimet() -> int:
 	var t := kasa_nakit
-	for c: Dictionary in cep:
+	for c: Dictionary in cep + zula:
 		t += int(c["deger"])
 	return t
+
+
+func ofke_ekle(m: float) -> void:
+	ofke = clampf(ofke + m, 0.0, 100.0)
+	if ofke >= 100.0:
+		Olay.son_geldi.emit("surgun")
+
+
+## Bu yerdeki şerefsizliklerden kaç çeşidi yapıldı: mahalle, firin ya da kale.
+func yer_cesidi(yer_: String) -> int:
+	return yapilan.keys().filter(func(i: String) -> bool: return Veri.seref_haritasi.has(i) and Veri.seref_haritasi[i].get("yer", "") == yer_).size()
 
 
 func etiketli_var() -> bool:
@@ -234,7 +257,8 @@ func zarar_ekle(kurus: int) -> void:
 # --- kayıt
 
 const ALANLAR := ["bakilan", "para", "itibar", "suphe", "tetik", "cep", "sepet", "alinan", "liste", "fiyat_etiketi", "zarar",
-	"yakalanma", "yapilan", "puan", "defter", "saat", "bayildi", "iade_sayisi", "iyilik", "odendi", "kasa_nakit"]
+	"yakalanma", "yapilan", "puan", "defter", "saat", "bayildi", "iade_sayisi", "iyilik", "odendi", "kasa_nakit",
+	"zula", "ofke", "olum", "emre_dost", "kacis", "kedi_bulundu"]
 
 
 func kaydet(yol := KAYIT) -> bool:

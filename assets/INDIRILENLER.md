@@ -41,6 +41,17 @@ Uzun kayıtlar kısa parçalara bölündü ve ses seviyeleri eşitlendi.
 
 | Dosya | Kaynak | Lisans |
 |---|---|---|
-| `doku/*_renk.jpg`, `*_normal.jpg`, `*_puruz.jpg` | [ambientCG](https://ambientcg.com): Terrazzo004, WoodFloor051, WoodFloor062, Planks037A, Planks040, Bricks105, Concrete034, Tiles133A, CorrugatedSteel009, Asphalt031, PavingStones128 | CC0 |
+| `doku/*_renk.jpg`, `*_normal.jpg`, `*_puruz.jpg` | [ambientCG](https://ambientcg.com): Terrazzo004, WoodFloor051, WoodFloor062, Planks037A, Planks040, Bricks105, Concrete034, Tiles133A, CorrugatedSteel009, Asphalt031, PavingStones128, Grass004, Rock023, Bricks089 | CC0 |
 | `doku/gok.hdr` | [Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | CC0 |
 | `yazi/Baloo2.ttf` | [Google Fonts](https://fonts.google.com/specimen/Baloo+2) | SIL Open Font License, metni klasörde |
+
+## Mahalle ve kale modelleri
+
+Hepsi Kenney, OpenGameArt üzerinden, CC0. Yalnızca bilgisayar sürümünde kullanılır.
+
+| Klasör | Kaynak |
+|---|---|
+| `kenney/city-kit-suburban` | [City Kit Suburban](https://opengameart.org/content/city-kit-suburban) |
+| `kenney/castle-kit` | [Castle Kit](https://opengameart.org/content/castle-kit) |
+| `kenney/fantasy-town-kit` | [Fantasy Town Kit](https://opengameart.org/content/fantasy-town-kit) |
+| `kenney/graveyard-kit` | [Graveyard Kit](https://opengameart.org/content/graveyard-kit) |

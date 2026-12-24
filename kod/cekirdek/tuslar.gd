@@ -7,6 +7,7 @@ const LISTE := {
 	"kullan": [KEY_E], "satin_al": [KEY_F], "cebe": [KEY_G], "etiket_sok": [KEY_T], "ye": [KEY_R],
 	"dagit": [KEY_X], "boya": [KEY_B], "etiket": [KEY_C], "islik": [KEY_Q], "ipucu": [KEY_H],
 	"seref_menu": [KEY_Z], "seref_defter": [KEY_J], "defter": [KEY_TAB], "liste": [KEY_L], "kamera": [KEY_V],
+	"yazis": [KEY_Y], "harita": [KEY_M],
 	"duraklat": [KEY_ESCAPE], "konsol": [KEY_F1],
 }
 

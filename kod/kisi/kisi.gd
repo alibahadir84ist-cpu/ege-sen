@@ -106,8 +106,12 @@ func git(p: Vector3, h := -1.0) -> void:
 	hedef_nokta = p
 	if h > 0.0:
 		hiz = h
-	_yol = market.yol(global_position, p)
+	_yol = yol_bul(p)
 	_yi = 0
+
+
+func yol_bul(p: Vector3) -> PackedVector3Array:
+	return market.yol(global_position, p)
 
 
 func dur() -> void:
@@ -208,8 +212,19 @@ func suca_tepki(_id: String, konum: Vector3) -> void:
 		soyle(Veri.soz("gordum"))
 
 
+## Yapay zekâya anlatılan kişilik. Alt sınıflar değiştirir.
+func kimlik() -> String:
+	return "%s, MyPiGross marketinde %s." % [ad, {"musteri": "alışveriş yapan bir müşteri", "guvenlik": "çok ciddi ama kolay kandırılan güvenlik görevlisi", "kasiyer": "mola saatini sayan kasiyer",
+		"mudur": "her şeyi tabelayla çözmeye çalışan müdür", "gorevli": "düşen ürünleri toplamaktan bıkmış reyon görevlisi"}.get(tur, "sıradan biri")]
+
+
+## Konuşunca yapabilecekleri: ad -> açıklama. Oyun bunların dışındakini uygulamaz.
+func eylemler() -> Dictionary:
+	return {"yok": "yalnızca konuş", "affet": "gönlün oldu, şüphelenmeyi bırak", "supheli": "kızdın, ondan şüphelen", "sir": "kulağına işe yarar bir sır söyle"}
+
+
 func yazi() -> String:
-	return "E: Konuş  ·  Z: Şerefsizlik  ·  " + ad
+	return "E: Konuş  ·  Z: Şerefsizlik%s  ·  " % ("  ·  Y: Yazış" if Surum.pc() else "") + ad
 
 
 func kullan(_kim: Node3D) -> void:

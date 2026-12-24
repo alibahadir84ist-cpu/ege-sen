@@ -3,7 +3,7 @@ extends RefCounted
 ## Kalıcı ayarlar.
 
 const YOL := "user://ayarlar.cfg"
-const ILK := {"muzik": 0.6, "efekt": 0.9, "fare": 1.0, "kalite": 2, "tam_ekran": true}
+const ILK := {"muzik": 0.6, "efekt": 0.9, "fare": 1.0, "kalite": 2, "tam_ekran": true, "zeka": 0}
 static var _d := {}
 static var degisti := Callable()
 

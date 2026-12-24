@@ -9,7 +9,7 @@ func _ready() -> void:
 	await yalniz()
 	d = o._dokun
 	await calistir([["çubukla yürüme ve koşma", yuru], ["sürükleyerek bakma", bakma], ["düğmeler duruma göre", dugmeler], ["dokunarak inceleme ve cebe atma", incele], ["menüden dokunarak seçme", menu],
-		["eğilme düğmesi", egil], ["iki parmak birlikte", iki], ["pencereler ve geri tuşu", pencere], ["dokunuş ürün fırlatmaz", firlatmaz]])
+		["eğilme düğmesi", egil], ["iki parmak birlikte", iki], ["pencereler ve geri tuşu", pencere], ["dokunuş ürün fırlatmaz", firlatmaz], ["telefon sürümü eskisi gibi", telefon]])
 
 
 func par(i: int, p: Vector2, basili: bool) -> void:
@@ -197,3 +197,20 @@ func firlatmaz() -> void:
 	o._unhandled_input(e)
 	await kareler(2)
 	dogru(o.ege.incelenen == u, "ekrana dokunmak ürünü yanlışlıkla fırlatmaz")
+
+
+## Mahalle, kale ve NPC zekâsı yalnızca bilgisayarda: telefonda kapıdan çıkınca gün yine biter.
+func telefon() -> void:
+	dogru(o.mahalle == null and not Surum.pc(), "telefonda mahalle kurulmaz")
+	esit(Veri.serefsizlikler.size(), 74, "telefonda 74 şerefsizlik")
+	esit(Pencere.sonlar().size(), 11, "telefonda 11 son")
+	esit(Zeka.secili(), 0, "telefonda NPC zekâsı yok")
+	Durum.album = {}
+	o.ege.incelemeyi_birak()
+	Durum.cep.clear()
+	Durum.cebe_koy("elma")
+	for c: Dictionary in Durum.cep:
+		c["etiketli"] = false
+	o.ege.isinlan(Vector3(12, 0.02, 19.9), PI)
+	await kareler(4)
+	dogru(o.bitti, "telefonda kapıdan çıkınca gün biter")

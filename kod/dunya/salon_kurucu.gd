@@ -308,6 +308,7 @@ static func kalite(m: Market, k: int) -> void:
 			(l as OmniLight3D).omni_range = l.get_meta("menzil") * (1.5 if hafif else 1.0)
 			i += 1
 	e.ambient_light_energy = (0.95 if ileri else 0.72) if hafif else 0.62
+	e.set_meta("ic_isik", e.ambient_light_energy)
 	m.gunes_gucu = 1.0 if ileri else 0.55
 	vp.scaling_3d_scale = 0.8 if hafif and Dokunmatik.gerekli() else 1.0
 	for b in m._bolmeler:

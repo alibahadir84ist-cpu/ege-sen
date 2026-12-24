@@ -95,6 +95,13 @@ func dusun(dt: float) -> void:
 					don(ege.global_position, dt)
 		Is.KOVALA:
 			hiz = float(Veri.denge["guvenlik_kosma"])
+			if ege.global_position.z > 21.0:   # kapının dışı güvenliğin işi değil
+				isi = Is.DEVRIYE
+				sure = 3.0
+				dur()
+				soyle("Dışarısı polisin işi! Memur Bey!", 3.5)
+				get_tree().call_group("mahalle", "polis_cagir", ege.global_position)
+				return
 			if gordu:
 				kayip = 0.0
 			else:

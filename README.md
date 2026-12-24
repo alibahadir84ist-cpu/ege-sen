@@ -7,10 +7,15 @@ Ege Şen bir süpermarkete girer. Kural basit: **120 ürünün hepsine bakmadan 
 | | |
 |---|---|
 | ![Meyve reyonu](belge/meyve.jpg) | ![Güvenlik kovalıyor](belge/kovalama.jpg) |
+| ![Mahalle](belge/mahalle.jpg) | ![Doktor Doom](belge/doom.jpg) |
 
-- **74 şerefsizlik:** hırsızlık, vandallık, dolandırıcılık, müşterilere ve kasiyerlere yapılanlar
+- **Koca bir mahalle (bilgisayar):** cadde, park, kahvehane, karakol, evler, trafik ve gece
+- **Emre Bayhan'ın fırını (bilgisayar):** simidi güzel, oklavası hızlı
+- **Doktor Doom'un kalesi (bilgisayar):** dağın tepesinde. Doom seni görürse anında kül olursun
+- **Yapay zekâlı NPC'ler (bilgisayar):** istersen herkes Claude ya da Codex ile gerçekten konuşur
+- **139 şerefsizlik (telefonda 74):** hırsızlık, vandallık, dolandırıcılık, müşterilere ve kasiyerlere yapılanlar
 - **İtibar sistemi:** Market Belası'ndan Market Efsanesi'ne 5 kademe. Fiyatlar, güvenlik ve insanların tavrı değişir
-- **11 ayrı son:** Usta Hırsız, Karakol, Müdür Ege, Baş Şerefsiz ve diğerleri
+- **15 ayrı son (telefonda 11):** Usta Hırsız, Müdür Ege, Fırının Çırağı, Doom'u Delirten ve diğerleri
 - **Gizlilik:** gören olursa şüphe artar, güvenlik kovalar. Saklan, bayıl numarası yap ya da rüşvet ver
 
 ## Telefonda oynamak (Android)
@@ -21,12 +26,23 @@ Ege Şen bir süpermarkete girer. Kural basit: **120 ürünün hepsine bakmadan 
 
 Sol başparmakla yürü (sonuna kadar itince koşar), sağ tarafta sürükleyerek etrafına bak. Düğmeler neye baktığına göre değişir. 64 bit Android telefon gerekir. Oyun takılırsa Ayarlar'da görüntü zaten Düşük'tedir, öyle bırak.
 
-## Bilgisayarda çalıştırmak
+## Bilgisayarda oynamak (Windows)
 
-1. [Godot 4.8](https://godotengine.org/download) indir.
-2. Bu depoyu **Code**, **Download ZIP** ile indir ve aç.
-3. Godot'da **Import** ile `project.godot` dosyasını seç. İlk açılış birkaç dakika sürebilir.
-4. **F5** ile başlat. Bilgisayar yavaşsa Ayarlar'dan görüntüyü Düşük yap.
+1. [MyPiGross-Windows.zip](https://github.com/alibahadir84ist-cpu/ege-sen/raw/indir/MyPiGross-Windows.zip) dosyasını indir.
+2. Zip'e sağ tıkla, **Tümünü ayıkla**.
+3. `MyPiGross.exe` dosyasını aç. Windows uyarırsa **Ek bilgi**, sonra **Yine de çalıştır**.
+
+Oyun yavaşsa Ayarlar'dan görüntüyü Düşük yap. Godot gerekmez. Kaynak koddan açmak istersen Godot 4.8 ile `project.godot` dosyasını **Import** et.
+
+## NPC'leri Claude ya da Codex'e bağlamak
+
+API anahtarı gerekmez. Oyun, bilgisayarında kurulu programı senin hesabınla çalıştırır.
+
+1. [Claude Code](https://code.claude.com/docs/en/setup) ya da [Codex](https://github.com/openai/codex) kur. Terminalde bir kez `claude` (ya da `codex login`) yazıp giriş yap.
+2. Oyunda **Ayarlar**, **NPC zekâsı** kısmından birini seç, **Bağlantıyı dene**'ye bas.
+3. Birine bak ve **Y**'ye bas, yaz. Söylediklerine göre affedebilir, sır verebilir ya da seni kovalayabilir.
+
+Her mesaj hesabının kullanım hakkından harcar. Program dosya, komut ve tarayıcı araçları kapalı açılır, bilgisayarına dokunamaz. Bağlantı kapalıyken NPC'ler hazır cevap verir. Bu özellik kendi hesabınla kişisel kullanım içindir.
 
 ## Tuşlar
 
@@ -40,8 +56,11 @@ Sol başparmakla yürü (sonuna kadar itince koşar), sağ tarafta sürükleyere
 | X / B / C | Dağıt / sprey boya / etiket değiştir |
 | R / Q / 4 | Ye / ıslık / sahte bayılma |
 | J / Tab / L / H | Şerefsizlik defteri / ürün defteri / liste ve cep / ipucu |
+| M / Y | Harita / baktığın kişiyle yazış (bilgisayar) |
 | V / Esc | Kamera / duraklat |
 
 Durum: yapım aşamasında. Neyin bittiği [ILERLEME.md](ILERLEME.md) dosyasında.
+
+Doktor Doom, Marvel'a ait bir karakterdir. Bu ücretsiz bir hayran oyunudur ve Marvel ile bağlantısı yoktur.
 
 Modeller ve sesler: Kenney, OpenGameArt, ambientCG, Poly Haven (CC0). Yazı tipi: Baloo 2 (OFL). Ayrıntılar `assets/VARLIKLAR.md` ve `assets/INDIRILENLER.md` dosyalarında.

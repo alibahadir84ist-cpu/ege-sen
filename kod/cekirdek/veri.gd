@@ -22,6 +22,10 @@ func _enter_tree() -> void:
 	for d: Dictionary in _json("res://veri/serefsizlikler.json"):
 		serefsizlikler.append(d)
 		seref_haritasi[d["id"]] = d
+	if Surum.pc():
+		for d: Dictionary in _json("res://veri/mahalle.json"):
+			serefsizlikler.append(d)
+			seref_haritasi[d["id"]] = d
 	denge = _json("res://veri/denge.json")
 	sozler = _json("res://veri/sozler.json")
 

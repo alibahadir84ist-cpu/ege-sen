@@ -6,6 +6,8 @@ Bu tablo gerçek durumu gösterir. Son güncelleme testlerin son çalıştırmas
 - **kaldı:** bir kısmı var, tarifin tamamını karşılamıyor. Eksiği aşağıda yazıyor.
 - **yapılmadı:** henüz oyunda yok.
 
+251 ve sonrası yalnızca bilgisayar sürümünde vardır.
+
 | No | Mekanik | Durum | Test |
 |---|---|---|---|
 | 1 | Yürüme | geçti | testler/test_temel.gd |
@@ -238,7 +240,7 @@ Bu tablo gerçek durumu gösterir. Son güncelleme testlerin son çalıştırmas
 | 228 | Yetenekler | yapılmadı | - |
 | 229 | Ruh hali | yapılmadı | - |
 | 230 | Lakap | geçti | testler/test_market.gd |
-| 231 | Karaborsacı | yapılmadı | - |
+| 231 | Karaborsacı | geçti | testler/test_mahalle.gd |
 | 232 | Suç ortağı | yapılmadı | - |
 | 233 | Kasa dairesi | yapılmadı | - |
 | 234 | Kamera odası | yapılmadı | - |
@@ -258,8 +260,118 @@ Bu tablo gerçek durumu gösterir. Son güncelleme testlerin son çalıştırmas
 | 248 | Rekorlar ve son albümü | geçti | testler/test_market.gd |
 | 249 | Erişilebilirlik | yapılmadı | - |
 | 250 | Öğretici | yapılmadı | - |
+| 251 | Mahalleye çıkış | geçti | testler/test_mahalle.gd |
+| 252 | Trafik | geçti | testler/test_mahalle.gd |
+| 253 | Trafik ışığı | geçti | testler/test_mahalle.gd |
+| 254 | Otobüs durağı | geçti | testler/test_mahalle.gd |
+| 255 | Harita | geçti | testler/test_mahalle.gd |
+| 256 | Zula | geçti | testler/test_mahalle.gd |
+| 257 | Karanlık Cemal | geçti | testler/test_mahalle.gd |
+| 258 | Gece | geçti | testler/test_mahalle.gd |
+| 259 | Scooter | geçti | testler/test_mahalle.gd |
+| 260 | Park | geçti | testler/test_mahalle.gd |
+| 261 | Mahalleli | geçti | testler/test_mahalle.gd |
+| 262 | Polis | geçti | testler/test_mahalle.gd |
+| 263 | Karakol | geçti | testler/test_mahalle.gd |
+| 264 | Mahallenin öfkesi | geçti | testler/test_mahalle.gd |
+| 265 | Uçan terlik | geçti | testler/test_mahalle.gd |
+| 266 | Çay molası | geçti | testler/test_mahalle.gd |
+| 267 | Dilek çeşmesi | geçti | testler/test_mahalle.gd |
+| 268 | Kayıp kedi Paşa | geçti | testler/test_mahalle.gd |
+| 269 | Çöpü toplamak | geçti | testler/test_mahalle.gd |
+| 270 | Mahalleden sürgün | geçti | testler/test_mahalle.gd |
+| 271 | Zile basıp kaçma | geçti | testler/test_mahalle.gd |
+| 272 | Postaları karıştırma | geçti | testler/test_mahalle.gd |
+| 273 | Bahçe cücesi kaçırma | geçti | testler/test_mahalle.gd |
+| 274 | Çamaşırları pembeleme | geçti | testler/test_mahalle.gd |
+| 275 | Çöp kutusu devirme | geçti | testler/test_mahalle.gd |
+| 276 | Hortumu açık bırakma | geçti | testler/test_mahalle.gd |
+| 277 | Çime yazı yazma | geçti | testler/test_mahalle.gd |
+| 278 | Cama yumurta atma | geçti | testler/test_mahalle.gd |
+| 279 | Araba alarmı öttürme | geçti | testler/test_mahalle.gd |
+| 280 | Egzoza patates sokma | geçti | testler/test_mahalle.gd |
+| 281 | Lastik indirme | geçti | testler/test_mahalle.gd |
+| 282 | Cama “BENİ YIKA” yazma | geçti | testler/test_mahalle.gd |
+| 283 | Sahte park cezası yazma | geçti | testler/test_mahalle.gd |
+| 284 | Trafik ışığını bozma | geçti | testler/test_mahalle.gd |
+| 285 | Yolu konilerle kapatma | geçti | testler/test_mahalle.gd |
+| 286 | Yön tabelasını çevirme | geçti | testler/test_mahalle.gd |
+| 287 | Çeşmeye deterjan dökme | geçti | testler/test_mahalle.gd |
+| 288 | Dilek paralarını toplama | geçti | testler/test_mahalle.gd |
+| 289 | Güvercinleri kaldırma | geçti | testler/test_mahalle.gd |
+| 290 | “Boyalıdır” yazısını sökme | geçti | testler/test_mahalle.gd |
+| 291 | Çocuğun salıncağını kapma | geçti | testler/test_mahalle.gd |
+| 292 | Heykele külah takma | geçti | testler/test_mahalle.gd |
+| 293 | Topu çatıya atma | geçti | testler/test_mahalle.gd |
+| 294 | Tavla taşlarını karıştırma | geçti | testler/test_mahalle.gd |
+| 295 | Çaya tuz atma | geçti | testler/test_mahalle.gd |
+| 296 | “Hat iptal oldu” deme | geçti | testler/test_mahalle.gd |
+| 297 | İpe bağlı para bırakma | geçti | testler/test_mahalle.gd |
+| 298 | Scooter kaçırma | geçti | testler/test_mahalle.gd |
+| 299 | Simitçiden simit aşırma | geçti | testler/test_mahalle.gd |
+| 300 | Karakola 20 pizza söyleme | geçti | testler/test_mahalle.gd |
+| 301 | Polisin şapkasını kapma | geçti | testler/test_mahalle.gd |
+| 302 | Polis arabasının sirenini açma | geçti | testler/test_mahalle.gd |
+| 303 | Yanlış adres tarifi | geçti | testler/test_mahalle.gd |
+| 304 | Sahte su kesintisi ilanı | geçti | testler/test_mahalle.gd |
+| 305 | Kedi ordusu kurma | geçti | testler/test_mahalle.gd |
+| 306 | Tezgâhtan simit çalma | geçti | testler/test_mahalle.gd |
+| 307 | Simidi ısırıp geri koyma | geçti | testler/test_mahalle.gd |
+| 308 | Hamura bütün mayayı boca etme | geçti | testler/test_mahalle.gd |
+| 309 | Fırını 900 dereceye açma | geçti | testler/test_mahalle.gd |
+| 310 | Tuzla şekeri değiştirme | geçti | testler/test_mahalle.gd |
+| 311 | Un çuvalını patlatma | geçti | testler/test_mahalle.gd |
+| 312 | Susamı yere dökme | geçti | testler/test_mahalle.gd |
+| 313 | Emre'nin oklavasını saklama | geçti | testler/test_mahalle.gd |
+| 314 | Börek tepsisini devirme | geçti | testler/test_mahalle.gd |
+| 315 | Fırının kasasından bozukluk alma | geçti | testler/test_mahalle.gd |
+| 316 | Tabelanın harfini düşürme | geçti | testler/test_mahalle.gd |
+| 317 | Veresiye defterini karıştırma | geçti | testler/test_mahalle.gd |
+| 318 | Pastaya yüz gömme | geçti | testler/test_mahalle.gd |
+| 319 | Emre'nin şapkasına un doldurma | geçti | testler/test_mahalle.gd |
+| 320 | “KAPALI” levhasını çevirme | geçti | testler/test_mahalle.gd |
+| 321 | Emre Bayhan Fırını | geçti | testler/test_mahalle.gd |
+| 322 | Oklavayla kovalama | geçti | testler/test_mahalle.gd |
+| 323 | Kovulma | geçti | testler/test_mahalle.gd |
+| 324 | Tepsi işi | geçti | testler/test_mahalle.gd |
+| 325 | Fırının çırağı | geçti | testler/test_mahalle.gd |
+| 326 | Dağ yolu | geçti | testler/test_kale.gd |
+| 327 | Kale | geçti | testler/test_kale.gd |
+| 328 | Doom'un günü | geçti | testler/test_kale.gd |
+| 329 | Doom affetmez | geçti | testler/test_kale.gd |
+| 330 | Hastane | geçti | testler/test_kale.gd |
+| 331 | Doombotlar | geçti | testler/test_kale.gd |
+| 332 | Fıçıya saklanma | geçti | testler/test_kale.gd |
+| 333 | Doom maskesi | geçti | testler/test_kale.gd |
+| 334 | Doom'un ziline basıp kaçma | geçti | testler/test_kale.gd |
+| 335 | Portreye bıyık çizme | geçti | testler/test_kale.gd |
+| 336 | Doom'un tahtına oturma | geçti | testler/test_kale.gd |
+| 337 | Tahta osuruk yastığı koyma | geçti | testler/test_kale.gd |
+| 338 | Pelerini pembe yıkama | geçti | testler/test_kale.gd |
+| 339 | Yedek maskeyi çalma | geçti | testler/test_kale.gd |
+| 340 | Doom'un kurabiyelerini yeme | geçti | testler/test_kale.gd |
+| 341 | Kaleye market bayrağı çekme | geçti | testler/test_kale.gd |
+| 342 | Mancınıkla karpuz atma | geçti | testler/test_kale.gd |
+| 343 | Doombot'u dans moduna alma | geçti | testler/test_kale.gd |
+| 344 | Kırmızı düğmeye basma | geçti | testler/test_kale.gd |
+| 345 | Doom'un hazinesini tırtıklama | geçti | testler/test_kale.gd |
+| 346 | Doom heykeline poşet geçirme | geçti | testler/test_kale.gd |
+| 347 | Doom'un günlüğünü hoparlörden okuma | geçti | testler/test_kale.gd |
+| 348 | Kazana ketçap dökme | geçti | testler/test_kale.gd |
+| 349 | Claude ya da Codex | geçti | testler/test_kale.gd |
+| 350 | Bağlantıyı dene | geçti | testler/test_kale.gd |
+| 351 | Yazışma | geçti | testler/test_kale.gd |
+| 352 | Kişilikler | geçti | testler/test_kale.gd |
+| 353 | Söz dinleyen NPC | geçti | testler/test_kale.gd |
+| 354 | Kapalı araçlar | geçti | testler/test_kale.gd |
+| 355 | Hazır cevaplar | geçti | testler/test_kale.gd |
+| 356 | Doom'u delirten | geçti | testler/test_kale.gd |
+| 357 | Mahallenin sesleri | geçti | testler/test_mahalle.gd |
+| 358 | Yer adı | geçti | testler/test_mahalle.gd |
+| 359 | Kapıda kıl payı | geçti | testler/test_mahalle.gd |
+| 360 | Mahallenin kaydı | geçti | testler/test_mahalle.gd |
 
-**Toplam:** 169 geçti, 11 kaldı, 70 yapılmadı.
+**Toplam:** 280 geçti, 11 kaldı, 69 yapılmadı.
 
 ## Yarım olanların eksiği
 

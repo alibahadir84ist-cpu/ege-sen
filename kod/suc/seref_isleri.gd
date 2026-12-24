@@ -3,16 +3,22 @@ extends Node
 ## Hedefe göre yapılabilecek şerefsizlikleri listeler ve doğru işçiye yollar.
 
 var market: Market
+var mahalle: Mahalle          ## telefon sürümünde boş
 var ege: Ege
 var urun_isi := SerefUrun.new()
 var kisi_isi := SerefKisi.new()
 var esya_isi := SerefEsya.new()
+var mahalle_isi := SerefMahalle.new()
 
 
 func _ready() -> void:
 	add_to_group("seref")
-	for w: RefCounted in [urun_isi, kisi_isi, esya_isi]:
+	for w: RefCounted in [urun_isi, kisi_isi, esya_isi, mahalle_isi]:
 		w.set("s", self)
+
+
+func disarida(h: Node) -> bool:
+	return h is MahalleKisi or h is Etkilesimli and (h as Etkilesimli).bilgi.has("mahalle")
 
 
 func hedef() -> Node:
@@ -26,6 +32,8 @@ func secenekler(h: Node) -> Array:
 	var l: Array[String] = []
 	if h is Urun:
 		l = urun_isi.secenek(h)
+	elif disarida(h):
+		l = mahalle_isi.secenek(h)
 	elif h is Kisi or h is KediGovde:
 		l = kisi_isi.secenek(h)
 	elif h != null and "tur" in h:
@@ -39,6 +47,8 @@ func secenekler(h: Node) -> Array:
 func yap(id: String, h: Node) -> void:
 	if h is Urun:
 		urun_isi.yap(id, h)
+	elif disarida(h):
+		mahalle_isi.yap(id, h)
 	elif h is Kisi or h is KediGovde:
 		kisi_isi.yap(id, h)
 	elif h != null:
@@ -49,7 +59,10 @@ func yap(id: String, h: Node) -> void:
 
 ## E ile normal kullanım (şerefsizlik değil).
 func kullan(_kim: Node3D, e: Etkilesimli) -> void:
-	esya_isi.kullan(e)
+	if disarida(e):
+		mahalle_isi.kullan(e)
+	else:
+		esya_isi.kullan(e)
 
 
 # --- ortak yardımcılar
@@ -107,6 +120,11 @@ func dagit() -> void:
 		(h as Devrilen).devir(ege.onu())
 	elif h is Top:
 		(h as Top).sut(ege.yon())
+	elif disarida(h) and h is Etkilesimli:
+		var dl: Dictionary = {"cop": "cop_devir", "borek": "borek_devir", "guvercin": "guvercin", "un_cuval": "un_bombasi", "pasta": "pasta", "tavla": "tavla", "araba": "araba_alarm", "susam": "susam"}
+		var dt: String = dl.get((h as Etkilesimli).tur, "")
+		if dt in mahalle_isi.secenek(h):
+			yap(dt, h)
 	elif h is Etkilesimli:
 		var t: String = {"tv": "tv_kir", "dondurucu": "cam_kir", "kapsul": "kapsul", "tup": "tup", "kasa": "zil", "balonlar": "balon"}.get((h as Etkilesimli).tur, "")
 		if t in esya_isi.secenek(h):
@@ -154,6 +172,11 @@ func bayil() -> void:
 		if g.global_position.distance_to(ege.global_position) < 16.0:
 			g.oyala(ege.global_position, 7.0)
 			g.soyle("Çocuk bayıldı! Su getirin!", 4.0)
+	for g: Polis in get_tree().get_nodes_in_group("polis"):
+		if g.global_position.distance_to(ege.global_position) < 18.0:
+			g.isi = Polis.Is.BAK
+			g.sure = 7.0
+			g.soyle("Merkez, bir genç bayıldı! Ambulans... yok, su getirin!", 4.0)
 	Durum.suphe_ekle(-60.0)
 	Suc.kilik_sure = maxf(Suc.kilik_sure, 9.0)
 

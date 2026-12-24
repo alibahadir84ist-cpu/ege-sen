@@ -31,6 +31,7 @@ var enerji: ProgressBar
 var _mesaj_sure := 0.0
 var _anons_sure := 0.0
 var _kok: Control
+var yer_yazi: Label
 
 
 func _ready() -> void:
@@ -151,7 +152,7 @@ func _alt() -> void:
 		alt_yazi.offset_top = -26.0
 		alt_yazi.offset_bottom = -26.0
 		alt_yazi.custom_minimum_size.x = 480
-	var t := Arac.tuslar(_kok, "" if dokunmatik else "E: İncele   G: Cebe at   Z: Şerefsizlik   X: Dağıt   B: Boya   J: Defter   L: Cep ve liste   H: İpucu", 15)
+	var t := Arac.tuslar(_kok, "" if dokunmatik else "E: İncele   G: Cebe at   Z: Şerefsizlik   X: Dağıt   B: Boya   J: Defter   L: Cep ve liste   H: İpucu%s" % ("   M: Harita   Y: Yazış" if Surum.pc() else ""), 15)
 	t.modulate.a = 0.85
 	_yer(t, 0.5, 1, 0, -10)
 	anons_kutu = Arac.panel(_kok, Color(0.91, 0.25, 0.23, 0.94), 12)
@@ -185,6 +186,7 @@ func _process(dt: float) -> void:
 	suphe_bar.value = Durum.suphe
 	enerji.value = ege.enerji * 100 if ege else 100.0
 	var k := Suc.goruluyor
+	_yer_yenile()
 	goz.text = "Saklandın" if Suc.saklaniyor else ("● GÖRÜLÜYORSUN" if k else "Kimse bakmıyor")
 	goz.add_theme_color_override("font_color", Arac.KIRMIZI if k else Arac.YESIL)
 	if _mesaj_sure > 0.0:
@@ -195,6 +197,25 @@ func _process(dt: float) -> void:
 		anons_kutu.visible = _anons_sure > 0.0
 	if ege:
 		_ipucu_yenile()
+
+
+func _yer_yenile() -> void:
+	var m := seref.mahalle if seref else null
+	if m == null or ege == null:
+		return
+	if yer_yazi == null:
+		yer_yazi = Arac.yazi(para_yazi.get_parent(), "", 15, Color("bfe9ff"))
+	var p := ege.global_position
+	var s := m.yer_adi(p)
+	if p.z > 18.6:
+		s += "   Öfke: %d/100" % int(Durum.ofke)
+	if m.kilik > 0.0:
+		s += "\nDoom maskesi: %d sn" % ceili(m.kilik)
+	elif m.kalede(p):
+		s += "\nDOOM UYUYOR" if m.doom.uyuyor() else "\nDOOM UYANIK! (%d m)" % int(m.doom.global_position.distance_to(p))
+	if get_tree().get_first_node_in_group("oyun").get("tepsi_elde"):
+		s += "\nElinde sıcak tepsi var"
+	yer_yazi.text = s
 
 
 func _ipucu_yenile() -> void:

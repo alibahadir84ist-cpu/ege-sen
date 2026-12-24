@@ -41,7 +41,8 @@ func _ready() -> void:
 		_reyon(DIZI[i], Vector3(SUTUNLAR[i % 6], 0, SIRALAR[i / 6]))
 	EsyaKurucu.kur(self)
 	DekorKurucu.kur(self)
-	SokakKurucu.kur(self)
+	if not Surum.pc():   # bilgisayarda sokağın yerinde koca bir mahalle var
+		SokakKurucu.kur(self)
 
 
 # --- katı cisimler ve yürüme ızgarası

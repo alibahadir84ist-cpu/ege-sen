@@ -20,6 +20,7 @@ Durum="*res://kod/cekirdek/durum.gd"
 Ses="*res://kod/cekirdek/ses.gd"
 Efekt="*res://kod/cekirdek/efekt.gd"
 Suc="*res://kod/suc/suc.gd"
+Zeka="*res://kod/zeka/zeka.gd"
 
 [display]
 

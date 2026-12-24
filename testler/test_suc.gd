@@ -409,7 +409,9 @@ func cikis() -> void:   # M93
 	await tut("ileri")
 	for i in 240:
 		await kareler(1)
-		if o.bitti:
+		if o.ege.global_position.z > 20.5:
 			break
 	await birak("ileri")
-	dogru(o.bitti and Durum.album.has("kucuk_isler"), "kapıdan yürüyüp çıkınca son gelir")
+	dogru(not o.bitti and o.disarida(), "bilgisayarda kapı mahalleye açılır, gün bitmez")
+	o.bitir(o.son_sec())
+	dogru(Durum.album.has("kucuk_isler"), "ganimetle eve dönünce son gelir")

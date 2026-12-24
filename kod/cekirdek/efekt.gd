@@ -79,7 +79,7 @@ func leke(konum: Vector3, renk: Color, boy := 0.8, kaygan := false) -> Node3D:
 	var l := Leke.new()
 	l.kur(renk, boy, kaygan)
 	kok().add_child(l)
-	l.global_position = Vector3(konum.x, 0.012 + lekeler.size() * 0.0004, konum.z)
+	l.global_position = Vector3(konum.x, (konum.y if konum.y > 4.0 else 0.0) + 0.012 + lekeler.size() * 0.0004, konum.z)
 	lekeler.append(l)
 	if lekeler.size() > LEKE_SINIRI:
 		leke_sil(lekeler[0])

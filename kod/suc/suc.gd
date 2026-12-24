@@ -89,6 +89,8 @@ func isle(id: String, konum := Vector3.INF, ek_zarar := -1) -> bool:
 		Durum.suphe_ekle(float(t["suphe"]) * Durum.dikkat())
 		if int(t["itibar"]) != 0:
 			Durum.itibar_ekle(int(t["itibar"]), str(t["ad"]))
+		if t.get("yer", "") in ["mahalle", "firin"]:
+			Durum.ofke_ekle(float(t["suphe"]) * float(Veri.denge["ofke_carpani"]))
 		for k in g:
 			if k.has_method("suca_tepki"):
 				k.call("suca_tepki", id, konum)

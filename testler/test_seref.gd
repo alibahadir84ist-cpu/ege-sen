@@ -123,7 +123,7 @@ func firlat() -> void:   # M61
 	dogru(Efekt.lekeler.size() > 0, "leke kalır")
 
 
-func supur() -> void:   # M62
+func supur() -> void:   # M62 M179
 	var u := await urune("limon")
 	var b: Dictionary = o.market._bolmeler[int(u.sutun["bolme"])]
 	await bas("dagit")
@@ -176,7 +176,7 @@ func tup() -> void:   # M66
 	await yalniz()
 
 
-func devir() -> void:   # M67 ve kule
+func devir() -> void:   # M67 M172
 	var k := await esyaya("kule", 2.0, Vector3(0, 0, 1), 0.9) as Devrilen
 	await bas("dagit")
 	dogru(not k.ayakta and yapildi("kule") == 1, "X konserve kulesini yıkar")
@@ -210,7 +210,7 @@ func etiket() -> void:   # M81
 	dogru("22 TL" in (o.market.urunler["zeytinyagi"] as Urun).etiket_yazi.text and yapildi("etiket_degis") == 1, "raf etiketi değişir")
 
 
-func anons() -> void:   # M82 M131 M132
+func anons() -> void:   # M82 M131 M132 M163
 	await esyaya("mikrofon", 1.5, Vector3(0, 0, -1), 0.3)
 	dogru(await menuden("sahte_anons"), "sahte anons")
 	dogru("BEDAVA" in o.hud.anons_yazi.text, "anons ekranda")
@@ -234,7 +234,7 @@ func alarm() -> void:   # M83
 	await yalniz()
 
 
-func salter() -> void:   # M84
+func salter() -> void:   # M84 M162
 	await esyaya("salter", 1.5, Vector3(1, 0, 0), 0.45)
 	var c := Suc.menzil_carpani()
 	dogru(await menuden("salter"), "menüde var")

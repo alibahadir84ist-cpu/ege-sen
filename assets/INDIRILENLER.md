@@ -1,6 +1,6 @@
 # İndirilen ek paketler
 
-Hepsi OpenGameArt üzerinden indirildi ve hepsi CC0: ücretsiz, isim vermek zorunlu değil. Henüz oyunun koduna bağlanmadı.
+Aşağıdaki modeller, resimler ve sesler OpenGameArt üzerinden indirildi ve hepsi CC0: ücretsiz, isim vermek zorunlu değil. Çoğu oyunda kullanılıyor.
 
 ## Modeller (Kenney)
 
@@ -36,3 +36,11 @@ Hepsi OpenGameArt üzerinden indirildi ve hepsi CC0: ücretsiz, isim vermek zoru
 | `g_cam_kirik`, `g_metal_dusme`, `g_dusme`, `g_tahta`, `g_sifon`, `g_zil`, `g_kagit`, `g_su`, `g_plop`, `g_yay`, `g_carpma`, `g_tabak`, `g_dolap_kapagi` | rubberduck |
 
 Uzun kayıtlar kısa parçalara bölündü ve ses seviyeleri eşitlendi.
+
+## Dokular, gökyüzü ve yazı tipi
+
+| Dosya | Kaynak | Lisans |
+|---|---|---|
+| `doku/*_renk.jpg`, `*_normal.jpg`, `*_puruz.jpg` | [ambientCG](https://ambientcg.com): Terrazzo004, WoodFloor051, WoodFloor062, Planks037A, Planks040, Bricks105, Concrete034, Tiles133A, CorrugatedSteel009, Asphalt031, PavingStones128 | CC0 |
+| `doku/gok.hdr` | [Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | CC0 |
+| `yazi/Baloo2.ttf` | [Google Fonts](https://fonts.google.com/specimen/Baloo+2) | SIL Open Font License, metni klasörde |

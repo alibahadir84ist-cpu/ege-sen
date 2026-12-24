@@ -269,7 +269,7 @@ func afis() -> void:   # M76 M77
 	dogru(m.son_soz() in Veri.sozler["selam_iyi"], "müşteri selam verir")
 
 
-func iyilik() -> void:   # M78 M79
+func iyilik() -> void:   # M78 M79 M174
 	await _sahne()
 	var l := Efekt.leke(Vector3(0, 0, 7.6), Color.RED, 1.2)
 	await karsisina(l.global_position, 1.1, Vector3(0, 0, -1))
@@ -337,7 +337,7 @@ func geri() -> void:
 	esit(n, 0, "yağmalanan 120 ürün rafa döner")
 
 
-func son_secimi() -> void:   # M91-M100 M110
+func son_secimi() -> void:   # M91 M92 M93 M94 M95 M96 M97 M98 M99 M100 M110
 	await _sahne()
 	var hepsi := func() -> void:
 		for u: Dictionary in Veri.urunler:

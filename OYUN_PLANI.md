@@ -129,9 +129,9 @@ Durumları `ILERLEME.md` dosyasında.
 
 ### Adım 4: Büyük market ve grafik
 
-31. **Büyük salon:** Yaklaşık 48 x 36 metre, 5 metre tavanlı tek salon. 12 reyon, giriş, kasa alanı ve kafe için yer var.
-32. **Sıcak ışıklandırma:** Tavanda ışık panelleri, meyve ve fırın üstünde sıcak spotlar, yumuşak gölgeler vardır.
-33. **Parlak zemin:** Karo zemin ışıkları ve rafları hafifçe yansıtır.
+31. **Büyük salon:** 44 x 36 metre, 6 metre tavanlı tek salon. 12 reyon, giriş, kasa alanı ve kafe için yer var.
+32. **Sıcak ışıklandırma:** Koyu tavanda uzun sarkıt lambalar, raf içinde LED şeritler, meyve ve fırın üstünde sıcak spotlar vardır.
+33. **Parlak zemin:** Cilalı taş zemin ışıkları ve rafları hafifçe yansıtır.
 34. **Vitrin:** Girişteki camlardan sokak, ağaçlar ve geçen arabalar görünür.
 35. **Kasa alanı:** 6 kasa, ürünleri taşıyan bantlar ve numaralı ışıklı tabelalar.
 36. **Reyon tabelaları:** Tavandan sarkan renkli tabelalarda reyon adı ve simgesi yazar, uzaktan okunur.

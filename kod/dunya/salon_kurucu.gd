@@ -294,6 +294,7 @@ static func kalite(m: Market, k: int) -> void:
 		e.adjustment_saturation = 0.98
 		e.adjustment_contrast = 1.04
 	m.yansima.visible = k >= 1
+	m.get_tree().set_group("yansima", "visible", k >= 1)
 	var vp := m.get_viewport()
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][k]
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if k == 0 else Viewport.SCREEN_SPACE_AA_DISABLED

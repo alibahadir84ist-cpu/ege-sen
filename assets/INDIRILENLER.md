@@ -55,3 +55,15 @@ Hepsi Kenney, OpenGameArt üzerinden, CC0. Yalnızca bilgisayar sürümünde kul
 | `kenney/castle-kit` | [Castle Kit](https://opengameart.org/content/castle-kit) |
 | `kenney/fantasy-town-kit` | [Fantasy Town Kit](https://opengameart.org/content/fantasy-town-kit) |
 | `kenney/graveyard-kit` | [Graveyard Kit](https://opengameart.org/content/graveyard-kit) |
+
+## Doktor Doom modeli
+
+`assets/doom/doom.glb` bu oyun için üretildi (`araclar/doom`). Kullandığı parçalar:
+
+| Parça | Kaynak | Lisans |
+|---|---|---|
+| İnsan vücudu | [Human Base Meshes](https://www.blender.org/download/demo-files/#assets), Blender Studio | CC0 |
+| İskelet ve hareketler | [Universal Animation Library](https://opengameart.org/content/universal-animation-library) ve [2](https://opengameart.org/content/universal-animation-library-2), Quaternius | CC0 |
+| Çelik, zincir, kumaş, deri, altın dokuları | [ambientCG](https://ambientcg.com): Metal046A, Chainmail004, Fabric061, Leather037, Metal048A | CC0 |
+
+Doktor Doom karakteri Marvel'a aittir.

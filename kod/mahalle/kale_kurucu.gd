@@ -12,6 +12,42 @@ static func kur(m: Mahalle) -> void:
 	_ic_kale(m)
 	_avlu(m)
 	_taht_odasi(m)
+	_yansima(m, Vector3(0, 3.6, 11.6), Vector3(24, 7.4, 13), true)
+	_yansima(m, Vector3(0, 5.0, -8.0), Vector3(41, 14, 25), false)
+	_yansima_hazirla(m)
+
+
+## Zırh, altın ve kılıç gibi metaller çevresini yansıtsın.
+static func _yansima(m: Mahalle, p: Vector3, boy: Vector3, ic: bool) -> void:
+	var y := ReflectionProbe.new()
+	y.position = Mahalle.KALE + p
+	y.size = boy
+	y.box_projection = true
+	y.interior = ic
+	y.ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
+	y.max_distance = 60.0
+	y.add_to_group("yansima")
+	m.add_child(y)
+
+
+## Yansımalar ilk görülünce hesaplanır ve o an simsiyah durur. Oyun açılırken küçük bir gizli kamera önceden hesaplatır.
+static func _yansima_hazirla(m: Mahalle) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var v := SubViewport.new()
+	v.size = Vector2i(64, 64)
+	v.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	m.add_child(v)
+	var k := Camera3D.new()
+	k.far = 200.0
+	v.add_child(k)
+	k.look_at_from_position(Mahalle.KALE + Vector3(0, 14, -40), Mahalle.KALE + Vector3(0, 2, 6))
+	k.make_current()
+	for i in 60:
+		await m.get_tree().process_frame
+		if not is_instance_valid(v):
+			return
+	v.queue_free()
 
 
 # --- arazi
@@ -243,6 +279,7 @@ static func _ic_kale(m: Mahalle) -> void:
 	_isik(m, c + Vector3(0, -0.5, -2.5), "5dff8a", 3.5, 12.0)
 	for p: Vector3 in [Vector3(-8, 4.6, 9), Vector3(8, 4.6, 9), Vector3(0, 5.2, 14.5)]:
 		_isik(m, k + p, "a5ffc0", 2.6, 11.0)
+	_isik(m, k + Vector3(0.8, 2.9, 13.6), "fff0d0", 1.6, 4.5)   # tahtta uyuyan Doom seçilsin
 
 
 static func _e(m: Mahalle, ad: String, isim: String, konum: Vector3, boy: Vector3, yazi := "", kati := true) -> Etkilesimli:
@@ -253,11 +290,9 @@ static func _avlu(m: Mahalle) -> void:
 	var kt := func(a: Node3D, b: Vector3, p: Vector3, mt: Material, d := Basis.IDENTITY) -> MeshInstance3D: return EsyaKurucu._kutu(a, b, p, mt, d)
 	var h := _e(m, "doom_heykel", "Doom'un heykeli", Vector3(0, 0, -8), Vector3(2.2, 4.4, 2.2), "“Ben, Doom. Yapan: Doom”")
 	kt.call(h, Vector3(2.2, 1.2, 2.2), Vector3(0, 0.6, 0), _tas())
-	var g := h.model("mini-characters/character-male-a", 4.6, 180, Vector3(0, 1.2, 0))
-	for x in g.find_children("*", "MeshInstance3D", true, false):
-		(x as MeshInstance3D).material_override = Doku.duz("6f7f78", 0.4, 0.7)
-	(g.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).play("idle")
-	kt.call(h, Vector3(1.9, 1.9, 0.12), Vector3(0, 2.3, 0.85), Doku.duz("3f7a55", 0.8))
+	var g := DoomModel.heykel(h, 1.75, Doku.mat("concrete034", 1.6, Color("7d8c84"), 0.75, 0.9))
+	g.position.y = 1.2
+	g.rotation.y = PI
 	var mn := _e(m, "mancinik", "Doom'un mancınığı", Vector3(-12, 0, -9), Vector3(4.6, 3.2, 3.2), "Yönü: MyPiGross")
 	mn.model("castle-kit/siege-catapult", 2.5, 90, Vector3.ZERO)
 	for i in 3:
@@ -311,21 +346,29 @@ static func _taht_odasi(m: Mahalle) -> void:
 	var kt := func(a: Node3D, b: Vector3, p: Vector3, mt: Material, d := Basis.IDENTITY) -> MeshInstance3D: return EsyaKurucu._kutu(a, b, p, mt, d)
 	var altin := Doku.duz("d9a72e", 0.3, 0.85)
 	var t := _e(m, "taht", "Doom'un tahtı", Vector3(0, 0, 16.6), Vector3(2.2, 3.4, 1.2), "Oturmaya değer")
-	kt.call(t, Vector3(2.0, 0.8, 1.3), Vector3(0, 0.55, -0.2), Doku.duz("2c3532", 0.5))
-	kt.call(t, Vector3(1.6, 0.14, 1.1), Vector3(0, 1.0, -0.25), Doku.duz("1d5c34", 0.95))
+	kt.call(t, Vector3(2.0, 0.56, 1.0), Vector3(0, 0.45, -0.05), Doku.duz("2c3532", 0.5))
+	kt.call(t, Vector3(1.6, 0.1, 0.9), Vector3(0, 0.76, -0.05), Doku.duz("1d5c34", 0.95))
 	kt.call(t, Vector3(2.0, 3.0, 0.3), Vector3(0, 1.9, 0.45), Doku.duz("2c3532", 0.5))
 	kt.call(t, Vector3(1.5, 1.9, 0.1), Vector3(0, 2.0, 0.27), Doku.duz("1d5c34", 0.95))
 	for x: float in [-1, 1]:
 		kt.call(t, Vector3(0.22, 3.5, 0.34), Vector3(x, 1.9, 0.45), altin)
-		kt.call(t, Vector3(0.28, 0.6, 1.1), Vector3(x * 0.95, 1.2, -0.2), altin)
+		kt.call(t, Vector3(0.24, 0.42, 0.95), Vector3(x * 0.95, 0.98, -0.05), altin)
 	var p := _e(m, "portre", "Doom'un portresi", Vector3(-11.45, 1.3, 9.8), Vector3(0.3, 2.6, 2.2), "“Kendi çizimi. Öyle diyor”", false)
 	kt.call(p, Vector3(0.12, 2.5, 2.1), Vector3(0, 1.25, 0), altin)
-	kt.call(p, Vector3(0.14, 2.2, 1.8), Vector3(0.02, 1.25, 0), Doku.duz("17221c", 0.8))
-	kt.call(p, Vector3(0.05, 1.3, 1.2), Vector3(0.1, 1.2, 0), Doku.duz("1d5c34", 0.9))
-	kt.call(p, Vector3(0.05, 0.85, 0.75), Vector3(0.13, 1.3, 0), Doku.duz("9aa4ac", 0.3, 0.7))
-	for z: float in [-0.17, 0.17]:
-		kt.call(p, Vector3(0.03, 0.1, 0.18), Vector3(0.17, 1.42, z), Doku.duz("0c0f10", 0.9))
-	kt.call(p, Vector3(0.03, 0.1, 0.36), Vector3(0.17, 1.05, 0), Doku.duz("0c0f10", 0.9))
+	var rs := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(1.8, 2.2)
+	var rm := StandardMaterial3D.new()
+	rm.albedo_texture = load("res://assets/doom/portre.jpg")
+	rm.roughness = 0.6
+	rm.emission_enabled = true      # loş odada da seçilsin
+	rm.emission_texture = rm.albedo_texture
+	rm.emission_energy_multiplier = 0.5
+	qm.material = rm
+	rs.mesh = qm
+	rs.position = Vector3(0.075, 1.25, 0)
+	rs.rotation.y = PI / 2
+	p.add_child(rs)
 	var kz := _e(m, "kazan", "Fokurdayan kazan", Vector3(-9.2, 0, 14.6), Vector3(2.0, 1.4, 2.0), "Tadına bakma")
 	kz.model("graveyard-kit/urn-round", 5.4, 0, Vector3.ZERO)
 	tonla_koyu(kz)
@@ -353,10 +396,7 @@ static func _taht_odasi(m: Mahalle) -> void:
 	mg.position = Vector3(0, 1.4, 0)
 	mg.rotation.y = -PI / 2
 	ms.add_child(mg)
-	kt.call(mg, Vector3(0.42, 0.46, 0.1), Vector3.ZERO, Doku.duz("b9c2c9", 0.22, 0.9))
-	for x: float in [-0.1, 0.1]:
-		kt.call(mg, Vector3(0.12, 0.05, 0.03), Vector3(x, 0.06, 0.05), Doku.isik("5dff8a", 3.0))
-	kt.call(mg, Vector3(0.2, 0.06, 0.03), Vector3(0, -0.12, 0.05), Doku.duz("0c0f10", 0.9))
+	DoomModel.maske(mg).scale = Vector3.ONE * 1.5
 	ms.bilgi["maske"] = mg
 	var dg := _e(m, "dugme", "Kırmızı düğme", Vector3(4.6, 0, 16.8), Vector3(1.0, 1.2, 0.9), "Üstünde “ASLA BASMA” yazıyor")
 	kt.call(dg, Vector3(0.9, 0.95, 0.8), Vector3(0, 0.48, 0), Doku.duz("3a4246", 0.5, 0.4))

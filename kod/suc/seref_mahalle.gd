@@ -690,9 +690,9 @@ func _kale(id: String, h: Node, p: Vector3) -> void:
 			s.de("KAÇ! Doom kapıya geliyor!", Color("ff8f80"))
 		"doom_biyik":
 			_bitti(e, id)
-			for z: float in [-0.16, 0.16]:
-				_kutu(e, Vector3(0.04, 0.1, 0.32), Vector3(0.19, 1.2, z), Doku.duz("15110d", 0.9), Basis(Vector3.RIGHT, z * 2.2))
-			_kutu(e, Vector3(0.04, 0.22, 0.03), Vector3(0.19, 1.42, 0.2), Doku.duz("15110d", 0.9))
+			for yon: float in [-1, 1]:   # portredeki burnun hemen altı
+				_kutu(e, Vector3(0.02, 0.055, 0.17), Vector3(0.09, 1.145, 0.155 + yon * 0.075), Doku.duz("15110d", 0.9), Basis(Vector3.RIGHT, yon * 0.22))
+				_kutu(e, Vector3(0.02, 0.1, 0.035), Vector3(0.09, 1.165, 0.155 + yon * 0.165), Doku.duz("15110d", 0.9), Basis(Vector3.RIGHT, yon * -0.5))
 			Ses.cal("scratch_001", p)
 			s.de("Portre artık daha dürüst.", Color("b8f5c4"))
 		"taht_otur":
@@ -755,8 +755,8 @@ func _kale(id: String, h: Node, p: Vector3) -> void:
 			s.de("Bir avuç Doom altını: 400 TL.", Color("b8f5c4"))
 		"doom_heykel":
 			_bitti(e, id)
-			_kutu(e, Vector3(1.9, 1.7, 1.5), Vector3(0, 3.55, 0), Doku.duz("fbfbf7", 0.4))
-			_yaz(e, "MyPiGross", Vector3(0, 3.55, -0.77), Vector3(0, 180, 0), 90, Color("e8413c"), 0.0034)
+			_kutu(e, Vector3(0.95, 1.05, 0.95), Vector3(0, 4.12, 0.02), Doku.duz("fbfbf7", 0.4))
+			_yaz(e, "MyPiGross", Vector3(0, 4.12, -0.47), Vector3(0, 180, 0), 60, Color("e8413c"), 0.0028)
 			Ses.cal("cloth2", p, 6.0)
 			s.de("Poşet 25 kuruştu. Bu Doom'a bizden.", Color("b8f5c4"))
 		"doom_gunluk":

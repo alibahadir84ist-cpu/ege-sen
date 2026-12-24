@@ -515,7 +515,7 @@ Durumları `ILERLEME.md` dosyasında.
 
 326. **Dağ yolu:** Mahallenin sonundan başlayan virajlı yol kaleye çıkar.
 327. **Kale:** Surlar, kuleler, avlu ve taht odası.
-328. **Doom'un günü:** Tahtında uyur, uyanınca kaleyi gezer, gürültüye gider. Uyurken yanından geçilir.
+328. **Doom'un günü:** Gerçek insan oranlı, çelik zırhlı ve sallanan pelerinlidir. Tahtında uyur, uyanınca kaleyi gezer, gürültüye gider. Uyurken yanından geçilir.
 329. **Doom affetmez:** Doom görürse anında küle çevirir. Kaçma şansı yoktur; arkasından, sütun ve fıçı arkasından geçmek gerekir.
 330. **Hastane:** Küllerden hastanede uyanılır, cep ve 100 TL gider. İstenirse gün Doom'un Gazabı sonuyla biter.
 331. **Doombotlar:** Üç robot nöbet tutar, görünce bağırıp Doom'u çağırır.

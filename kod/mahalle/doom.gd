@@ -11,48 +11,13 @@ var sure := 14.0
 var yastik := false
 var pembe := false
 var _sira := 0
-var pelerin: Node3D
 var _supheci := 0.0
 
 
 static func olustur(m: Mahalle, konum: Vector3) -> Doom:
 	var k := Doom.new()
 	k.tur = "doom"
-	yerlestir(k, m, "mini-characters/character-male-a", "Doktor Doom", konum, 1.32)
-	var metal := Doku.duz("9aa4ac", 0.28, 0.85)
-	k.boya({"body": metal, "head": metal})
-	var yesil := Doku.duz("174f2b", 0.95)
-	var koyu := Doku.duz("0c0f10", 0.9)
-	var b := Yapici.new()
-	# başlık
-	b.kutu(Vector3(0.54, 0.12, 0.44), Vector3(0, 0.36, -0.03), yesil)
-	b.kutu(Vector3(0.07, 0.4, 0.42), Vector3(-0.255, 0.15, -0.03), yesil)
-	b.kutu(Vector3(0.07, 0.4, 0.42), Vector3(0.255, 0.15, -0.03), yesil)
-	b.kutu(Vector3(0.54, 0.46, 0.07), Vector3(0, 0.13, -0.22), yesil)
-	b.kutu(Vector3(0.34, 0.1, 0.3), Vector3(0, 0.45, -0.07), yesil)
-	# maske: kaş, göz yarıkları, burun, ağız ızgarası ve perçinler
-	b.kutu(Vector3(0.42, 0.3, 0.05), Vector3(0, 0.15, 0.17), Doku.duz("b9c2c9", 0.22, 0.9))
-	b.kutu(Vector3(0.4, 0.05, 0.05), Vector3(0, 0.25, 0.19), Doku.duz("7e8890", 0.3, 0.9))
-	for s: float in [-1, 1]:
-		b.kutu(Vector3(0.12, 0.055, 0.02), Vector3(s * 0.095, 0.19, 0.195), koyu, Basis(Vector3.BACK, s * 0.2))
-		b.kutu(Vector3(0.065, 0.024, 0.012), Vector3(s * 0.095, 0.19, 0.206), Doku.isik("5dff8a", 5.0), Basis(Vector3.BACK, s * 0.2))
-		for y: float in [0.23, 0.02]:
-			b.kutu(Vector3(0.022, 0.022, 0.02), Vector3(s * 0.18, y, 0.2), Doku.duz("5d666d", 0.4, 0.8))
-	b.kutu(Vector3(0.05, 0.1, 0.05), Vector3(0, 0.14, 0.2), Doku.duz("a9b3ba", 0.25, 0.9))
-	b.kutu(Vector3(0.2, 0.06, 0.012), Vector3(0, 0.055, 0.198), koyu)
-	for i in 4:
-		b.kutu(Vector3(0.012, 0.06, 0.016), Vector3(-0.066 + i * 0.044, 0.055, 0.204), Doku.duz("9aa4ac", 0.3, 0.8))
-	k.tak("head", b)
-	var g := Yapici.new()
-	var tunik := Doku.duz("1f6b3a", 0.9)
-	g.kutu(Vector3(0.25, 0.2, 0.25), Vector3(0, 0.09, 0.01), tunik)
-	g.kutu(Vector3(0.3, 0.13, 0.28), Vector3(0, -0.05, 0.01), tunik)
-	g.kutu(Vector3(0.27, 0.035, 0.27), Vector3(0, 0.015, 0.01), Doku.duz("d9a72e", 0.3, 0.8))
-	for s: float in [-1, 1]:
-		g.kutu(Vector3(0.05, 0.05, 0.03), Vector3(s * 0.09, 0.17, 0.14), Doku.duz("ffd23f", 0.25, 0.9))
-	k.tak("torso", g)
-	k.pelerin = k.tak("torso", null)
-	k.pelerin_boya(Color("1b5e34"))
+	yerlestir(k, m, "", "Doktor Doom", konum, 1.2)
 	k.gorus_menzili = float(Veri.denge["doom_gorus"])
 	k.add_to_group("doom")
 	k.uyu()
@@ -60,14 +25,18 @@ static func olustur(m: Mahalle, konum: Vector3) -> Doom:
 	return k
 
 
+func _model_kur(_model: String) -> Node3D:
+	return DoomModel.kur()
+
+
 func pelerin_boya(c: Color) -> void:
-	for x in pelerin.get_children():
-		x.queue_free()
-	var y := Yapici.new()
-	var m := Doku.duz(c, 0.95)
-	y.kutu(Vector3(0.46, 0.4, 0.03), Vector3(0, 0.02, -0.18), m, Basis(Vector3.RIGHT, 0.16))
-	y.kutu(Vector3(0.36, 0.06, 0.24), Vector3(0, 0.19, -0.05), m)
-	y.bitir(pelerin)
+	DoomModel.pelerin_rengi(_govde, c)
+
+
+## Işının çıktığı, ileri uzattığı sol avuç.
+func el_yeri() -> Vector3:
+	var s: Skeleton3D = _govde.find_children("*", "Skeleton3D", true, false)[0]
+	return s.global_transform * s.get_bone_global_pose(s.find_bone("DEF-hand.L")).origin
 
 
 func kimlik() -> String:
@@ -86,7 +55,7 @@ func uyu() -> void:
 	isi = Is.UYU
 	sure = float(Veri.denge["doom_uyku"])
 	gorus = false
-	kaldir = 0.72
+	kaldir = 0.25
 	global_position = Mahalle.KALE + TAHT + Vector3.UP * kaldir
 	rotation.y = PI
 	dur()
@@ -187,7 +156,7 @@ func oldur(ege: Ege) -> void:
 	isi = Is.OLDUR
 	dur()
 	rotation.y = atan2(ege.global_position.x - global_position.x, ege.global_position.z - global_position.z)
-	oyna("holding-right" if _anim.has_animation("holding-right") else "interact-right")
+	oyna("holding-right")
 	soyle("DOOM AFFETMEZ!", 4.0)
 	get_tree().call_group("oyun", "doom_oldur", self)
 

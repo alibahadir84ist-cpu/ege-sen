@@ -38,12 +38,16 @@ static func dokunun(k: Kisi, m: Market, model: String, isim: String, konum: Vect
 	s.shape = c
 	s.position.y = c.height * 0.5
 	k.add_child(s)
-	k._govde = (load("res://assets/kenney/%s.glb" % model) as PackedScene).instantiate()
-	k._govde.scale = Vector3.ONE * 2.4 * olcek
+	k._govde = k._model_kur(model)
+	if model.is_empty():
+		k._govde.scale = Vector3.ONE * DoomModel.OLCEK
+	else:
+		k._govde.scale = Vector3.ONE * 2.4 * olcek
 	k.add_child(k._govde)
 	k._anim = k._govde.find_children("*", "AnimationPlayer", true, false)[0]
 	for a in ["idle", "walk", "sprint", "holding-both", "sit"]:
-		k._anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+		if k._anim.has_animation(a):
+			k._anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	k._balon = Label3D.new()
 	k._balon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	k._balon.font = Yazi.kalin()
@@ -63,7 +67,14 @@ static func dokunun(k: Kisi, m: Market, model: String, isim: String, konum: Vect
 	k.oyna("idle")
 
 
+## Kenney karakteri. Kendi modeli olan kişiler (Doom) bunu değiştirir.
+func _model_kur(model: String) -> Node3D:
+	return (load("res://assets/kenney/%s.glb" % model) as PackedScene).instantiate()
+
+
 func oyna(a: String, h := 1.0) -> void:
+	if not _anim.has_animation(a):
+		return
 	if a == _son_anim:
 		_anim.speed_scale = h
 		return

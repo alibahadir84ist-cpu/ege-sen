@@ -647,7 +647,7 @@ func doom_oldur(d: Doom) -> void:
 	ege.dolaptan_cik()
 	ege.kilitli = true
 	Durum.olum += 1
-	var a := d.global_position + Vector3.UP * 2.0
+	var a := d.el_yeri()
 	var b := ege.global_position + Vector3.UP * 1.1
 	var n := MeshInstance3D.new()
 	var k := CylinderMesh.new()

@@ -12,7 +12,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	await bastan()
-	await calistir([["M326 M327 dağ yolu yürünür", dag], ["M328 Doom'un günü", doom_gunu], ["M329 M330 Doom görür, öldürür", oldurme], ["M329 arkadan görmez, sütun saklar", gormez], ["M331 robotlar haber verir", robot],
+	await calistir([["M326 M327 dağ yolu yürünür", dag], ["M328 Doom'un günü", doom_gunu], ["Doom'un modeli", model], ["M329 M330 Doom görür, öldürür", oldurme], ["M329 arkadan görmez, sütun saklar", gormez], ["M331 robotlar haber verir", robot],
 		["M332 fıçıya saklanma", fici], ["M333 M339 maske", maske], ["M334-M341 kale I", kale1], ["M342-M348 kale II", kale2], ["15 kale şerefsizliği", hepsi], ["M356 Doom'u delirten son", son],
 		["M349 M350 ayarlar ve bağlantı denemesi", ayar], ["M351 M352 yazışma", yazisma], ["M353 NPC eylemleri", eylem], ["M354 araçlar kapalı", guvenli], ["M355 hata ve hazır cevap", hata]])
 
@@ -99,6 +99,36 @@ func doom_gunu() -> void:
 		if d.uyuyor():
 			break
 	dogru(gordu.has(Doom.Is.GEZ) and d.uyuyor(), "kaleyi dolaşıp tahta döner")
+
+
+## Gerçek insan oranlı model: iskelet, hareketler, sallanan pelerin.
+func model() -> void:
+	doom_uzak()
+	var iskelet: Skeleton3D = d._govde.find_children("*", "Skeleton3D", true, false)[0]
+	dogru(iskelet.get_bone_count() > 80, "parmaklarına kadar iskeleti var (%d kemik)" % iskelet.get_bone_count())
+	for a in ["idle", "walk", "sprint", "sit", "holding-right"]:
+		dogru(d._anim.has_animation(a), "hareketi var: " + a)
+	d.oyna("idle")
+	await kareler(30)
+	var bas := iskelet.global_transform * iskelet.get_bone_global_pose(iskelet.find_bone("DEF-head")).origin
+	var boy := bas.y - d.global_position.y
+	dogru(boy > 1.6 and boy < 2.0, "insan boyunda (baş %.2f m)" % boy)
+	for n: MeshInstance3D in d._govde.find_children("*", "MeshInstance3D", true, false):
+		for i in n.mesh.get_surface_count():
+			if n.get_surface_override_material(i) == null:
+				dogru(false, "malzemesiz yüzey: " + n.name)
+	var kemik := iskelet.find_bone("cape.2.4")
+	var once := iskelet.get_bone_global_pose(kemik).origin
+	d.git(Mahalle.KALE + Vector3(-17, 0, -4), 3.0)
+	await kareler(45)
+	dogru(iskelet.get_bone_global_pose(kemik).origin.distance_to(once) > 0.04, "yürürken pelerini sallanır (%.2f m)" % iskelet.get_bone_global_pose(kemik).origin.distance_to(once))
+	d.dur()
+	await kareler(4)
+	d.oyna("holding-right")
+	await kareler(20)
+	var el := d.global_transform.affine_inverse() * d.el_yeri()
+	dogru(el.y > 1.2 and el.y < 2.2 and el.z > 0.35, "ışın uzattığı elinden çıkar %s" % el.snapped(Vector3.ONE * 0.01))
+	doom_uzak()
 
 
 func oldurme() -> void:

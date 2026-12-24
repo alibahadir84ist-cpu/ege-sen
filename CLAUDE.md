@@ -54,6 +54,7 @@ Ekran kartı olmayan makinede yazılımsal Vulkan (`mesa-vulkan-drivers`) gereki
 
 - Market merkezde (z -18..18). Cadde z 24..34, Huzur Sokağı z 78..86, dağ z 108'den sonra, kale zemini y 26. Ölçüler `Mahalle` sabitlerinde.
 - Market içindekiler `market.yol`, dışarıdakiler (`MahalleKisi`) `mahalle.yol` ızgarasını kullanır. Yeni katı cisim eklerken `Mahalle.kati` ızgarayı da kapatır.
+- Doom'un modeli `assets/doom/doom.glb`, malzemeleri ve pelerin yayları `kod/mahalle/doom_model.gd`. Modeli üreten Blender betikleri `araclar/doom`.
 - Yeni kişi eklerken `kimlik()` ve `eylemler()` yaz ki yazışmada karakteri olsun.
 
 ## Telefon

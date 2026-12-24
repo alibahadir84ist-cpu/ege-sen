@@ -13,7 +13,15 @@ Ege Şen bir süpermarkete girer. Kural basit: **120 ürünün hepsine bakmadan 
 - **11 ayrı son:** Usta Hırsız, Karakol, Müdür Ege, Baş Şerefsiz ve diğerleri
 - **Gizlilik:** gören olursa şüphe artar, güvenlik kovalar. Saklan, bayıl numarası yap ya da rüşvet ver
 
-## Çalıştırmak
+## Telefonda oynamak (Android)
+
+1. Telefondan [MyPiGross.apk](https://github.com/alibahadir84ist-cpu/ege-sen/raw/indir/MyPiGross.apk) dosyasını indir.
+2. İndirilen dosyaya dokun. Telefon izin isterse tarayıcıya "bilinmeyen uygulama yükleme" izni ver.
+3. **Yükle** ve aç.
+
+Sol başparmakla yürü (sonuna kadar itince koşar), sağ tarafta sürükleyerek etrafına bak. Düğmeler neye baktığına göre değişir. 64 bit Android telefon gerekir. Oyun takılırsa Ayarlar'da görüntü zaten Düşük'tedir, öyle bırak.
+
+## Bilgisayarda çalıştırmak
 
 1. [Godot 4.8](https://godotengine.org/download) indir.
 2. Bu depoyu **Code**, **Download ZIP** ile indir ve aç.

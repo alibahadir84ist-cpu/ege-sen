@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Tam ekran pencereler: ana menü, duraklat, ayarlar, defterler, sonlar, konsol.
 
 signal kapandi
+signal geri
 
 const SONLAR := {
 	"karakol": ["KARAKOL", "Üçüncü yakalanışta müdür telefonu kaldırdı. Komiser ifadeni alırken bile cebinden bir çikolata düştü.", "c23b3b"],
@@ -116,7 +117,7 @@ func ayarlar(geri: Callable) -> void:
 
 func _izgara(v: VBoxContainer, sutun: int) -> GridContainer:
 	var s := ScrollContainer.new()
-	s.custom_minimum_size = Vector2(1040, 500)
+	s.custom_minimum_size = Vector2(1040, 330 if Dokunmatik.gerekli() else 500)
 	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(s)
 	var g := GridContainer.new()
@@ -125,6 +126,13 @@ func _izgara(v: VBoxContainer, sutun: int) -> GridContainer:
 	g.add_theme_constant_override("v_separation", 3)
 	s.add_child(g)
 	return g
+
+
+func _kapat_dugmesi(v: VBoxContainer, ipucu: String) -> void:
+	if Dokunmatik.gerekli():
+		Arac.dugme(v, "Kapat", func() -> void: geri.emit(), 20)
+	else:
+		Arac.yazi(v, ipucu, 14, Color("9aa6b8"))
 
 
 func seref_defteri() -> void:
@@ -142,7 +150,7 @@ func seref_defteri() -> void:
 		var n := int(Durum.yapilan.get(t["id"], 0))
 		var l := Arac.yazi(g, "✔ %s   x%d" % [t["ad"], n] if n > 0 else "○ " + str(t["ipucu"]), 16, Arac.YESIL if n > 0 else Color("9aa6b8"))
 		l.custom_minimum_size.x = 500
-	Arac.yazi(v, "J ya da Esc: kapat", 14, Color("9aa6b8"))
+	_kapat_dugmesi(v, "J ya da Esc: kapat")
 
 
 func urun_defteri() -> void:
@@ -159,7 +167,7 @@ func urun_defteri() -> void:
 			if u["reyon"] == r:
 				var b := Durum.bakilan.has(u["id"])
 				Arac.yazi(g, "✔ " + str(u["ad"]) if b else "○ ???", 15, Arac.KREM if b else Color("66748a")).custom_minimum_size.x = 240
-	Arac.yazi(v, "Tab ya da Esc: kapat", 14, Color("9aa6b8"))
+	_kapat_dugmesi(v, "Tab ya da Esc: kapat")
 
 
 func liste_cep() -> void:
@@ -187,7 +195,7 @@ func liste_cep() -> void:
 	Arac.yazi(c, "İtibar: %s" % Durum.kademe(), 22, Arac.SARI)
 	for x: Array in Durum.defter:
 		Arac.yazi(c, "%+d   %s" % [int(x[1]), x[0]], 16, Arac.YESIL if int(x[1]) > 0 else Arac.KIRMIZI)
-	Arac.yazi(v, "L ya da Esc: kapat", 14, Color("9aa6b8"))
+	_kapat_dugmesi(v, "L ya da Esc: kapat")
 
 
 func secim(baslik: String, l: Array) -> void:

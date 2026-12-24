@@ -270,6 +270,7 @@ static func _omni(m: Market, p: Vector3, menzil: float, guc: float, renk: String
 	l.light_energy = guc
 	l.light_color = Color(renk)
 	l.light_specular = 0.25
+	l.set_meta("menzil", menzil)
 	m.add_child(l)
 	m.isiklar.append(l)
 
@@ -289,12 +290,27 @@ static func kalite(m: Market, k: int) -> void:
 	e.glow_enabled = k >= 1
 	if not ileri:   # Compatibility daha parlak hesaplar
 		e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-		e.tonemap_exposure = 0.8
-		e.adjustment_saturation = 1.12
+		e.tonemap_exposure = 0.74
+		e.adjustment_saturation = 0.98
+		e.adjustment_contrast = 1.04
 	m.yansima.visible = k >= 1
 	var vp := m.get_viewport()
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][k]
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if k == 0 else Viewport.SCREEN_SPACE_AA_DISABLED
+	var hafif := k == 0
+	var i := 0
 	for l in m.isiklar:
 		if l is SpotLight3D:
 			l.shadow_enabled = k >= 1
+			l.visible = not hafif
+		else:   # düşük kalitede lambaların üçte biri yeter, kalanını ortam ışığı karşılar
+			l.visible = not hafif or i % 3 == 0
+			(l as OmniLight3D).omni_range = l.get_meta("menzil") * (1.5 if hafif else 1.0)
+			i += 1
+	e.ambient_light_energy = (0.95 if ileri else 0.72) if hafif else 0.62
+	m.gunes_gucu = 1.0 if ileri else 0.55
+	vp.scaling_3d_scale = 0.8 if hafif and Dokunmatik.gerekli() else 1.0
+	for b in m._bolmeler:
+		var mm := (b["sus"] as MultiMeshInstance3D).multimesh
+		mm.visible_instance_count = -1 if not hafif else ceili(mm.instance_count * 0.7)
+		(b["sus"] as MultiMeshInstance3D).visibility_range_end = 15.0 if hafif else 26.0

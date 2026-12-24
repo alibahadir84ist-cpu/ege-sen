@@ -20,12 +20,18 @@ var _afisler: Array[Node3D] = []
 var _dusuk_uyari := false
 var _menu_kamera: Camera3D
 var _konsol := Konsol.new(self)
+var _dokun: Dokunmatik
 
 
 func _ready() -> void:
 	add_to_group("oyun")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	pencere = Pencere.new()
+	pencere.geri.connect(func() -> void:
+		if oynaniyor:
+			_kapat())
+	if Dokunmatik.gerekli():
+		get_window().content_scale_factor = 1.18
 	add_child(pencere)
 	Ayar.degisti = _ayar_degisti
 	Ayar.yukle()
@@ -54,7 +60,7 @@ func _ayar_degisti() -> void:
 # --- kurulum
 
 func _kur() -> void:
-	for n: Node in [hud, seref, ege, market]:
+	for n: Node in [_dokun, hud, seref, ege, market]:
 		if is_instance_valid(n):
 			n.free()
 	Efekt.temizle()
@@ -81,9 +87,14 @@ func _kur() -> void:
 			e.eylem = seref.kullan
 	_kisiler()
 	hud = Hud.new()
+	hud.dokunmatik = Dokunmatik.gerekli()
 	hud.ege = ege
 	hud.seref = seref
 	add_child(hud)
+	if hud.dokunmatik:
+		_dokun = Dokunmatik.new()
+		_dokun.o = self
+		add_child(_dokun)
 	_ok = Label3D.new()
 	_ok.text = "▼"
 	_ok.font_size = 160
@@ -166,7 +177,7 @@ func menuye_don() -> void:
 
 
 func fare(yakala: bool) -> void:
-	if DisplayServer.get_name() != "headless":
+	if DisplayServer.get_name() != "headless" and not Dokunmatik.gerekli():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if yakala else Input.MOUSE_MODE_VISIBLE
 
 
@@ -180,7 +191,7 @@ func _input(e: InputEvent) -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e.is_echo():
+	if e.is_echo() or e is InputEventMouse and e.device == InputEvent.DEVICE_ID_EMULATION:
 		return
 	if pencere.acik != "":
 		_pencere_girisi(e)
@@ -390,7 +401,7 @@ func _gunes() -> void:
 	var o := (Durum.saat - 540.0) / 780.0
 	market.gunes.rotation_degrees = Vector3(-20.0 - sin(o * PI) * 28.0, lerpf(48.0, -48.0, o), 0)
 	market.gunes.light_color = Color("ffe9c4").lerp(Color("ff9a55"), clampf((o - 0.6) * 2.5, 0, 1))
-	market.gunes.light_energy = 0.75 * clampf((1.0 - o) * 4.0, 0.05, 1.0)
+	market.gunes.light_energy = 1.5 * market.gunes_gucu * clampf((1.0 - o) * 4.0, 0.05, 1.0)
 
 
 func _kapi_kontrol() -> void:
@@ -585,5 +596,17 @@ func kaos() -> int:
 
 
 func _notification(w: int) -> void:
-	if w == NOTIFICATION_WM_CLOSE_REQUEST and oynaniyor and not bitti:
+	var suruyor := oynaniyor and not bitti
+	if w == NOTIFICATION_WM_CLOSE_REQUEST and suruyor:
 		Durum.kaydet()
+	elif w == NOTIFICATION_APPLICATION_PAUSED and suruyor:   # telefonda başka uygulamaya geçildi
+		Durum.kaydet()
+		if pencere.acik == "":
+			_ac(pencere.duraklat.bind(_kapat, _menuye_kaydet))
+	elif w == NOTIFICATION_WM_GO_BACK_REQUEST:   # Android geri tuşu
+		if suruyor and pencere.acik == "":
+			_ac(pencere.duraklat.bind(_kapat, _menuye_kaydet))
+		elif suruyor and pencere.acik != "secim":
+			_kapat()
+		elif pencere.acik == "ana":
+			get_tree().quit()

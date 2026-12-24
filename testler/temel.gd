@@ -102,15 +102,15 @@ func bosalt(p: Vector3, haric: Node = null) -> void:
 			(k as Musteri).isi = Musteri.Is.TOPLAN
 			(k as Musteri).sure = 25.0
 			(k as Musteri).dur()
-			(k as Musteri).global_position = Vector3(19 + randf(), 0, -8 + randf_range(-3, 3))
+			(k as Musteri).global_position = Vector3(8 + randf(), 0, -16 + randf_range(-0.8, 0.8))
 		elif k is Guvenlik and k != haric and guvenlik_bosalt and (k as Guvenlik).global_position.distance_to(p) < 4.5:
 			(k as Guvenlik).dur()
 			(k as Guvenlik).isi = Guvenlik.Is.OYALAN
 			(k as Guvenlik).sure = 30.0
-			(k as Guvenlik).global_position = Vector3(19, 0, -11)
+			(k as Guvenlik).global_position = Vector3(9.8, 0, -15.6)
 		elif k is Calisan and k != haric and (k as Calisan).gorev == "gorevli" and (k as Calisan).global_position.distance_to(p) < 4.5:
 			(k as Calisan).dur()
-			(k as Calisan).global_position = Vector3(19, 0, -12)
+			(k as Calisan).global_position = Vector3(6.6, 0, -16)
 
 
 ## Ege'yi bir noktanın karşısına koyup ona baktırır.

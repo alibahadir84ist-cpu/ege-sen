@@ -86,6 +86,21 @@ func bak(yaw: float, pitch: float) -> void:
 	kafa.rotation.x = _pitch
 
 
+## Fare ya da parmak hareketi: incelerken ürünü, yoksa bakışı çevirir.
+func bakis(r: Vector2) -> void:
+	if kilitli or baygin > 0.0:
+		return
+	if incelenen:
+		_dondurme += r * 4.5
+	else:
+		bak(_yaw - r.x, _pitch - r.y)
+
+
+## Alt raftaki bir ürüne ayakta bakılıyor, eğilmek gerek.
+func alt_raf_bekliyor() -> bool:
+	return is_instance_valid(hedef) and hedef is Urun and alt_raf(hedef) and not egik
+
+
 func yon() -> Vector3:
 	return -kamera.global_basis.z
 
@@ -110,11 +125,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if kilitli or baygin > 0.0:
 		return
 	if e is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or e.has_meta("test")):
-		var r: Vector2 = (e as InputEventMouseMotion).relative
-		if incelenen:
-			_dondurme += r * 0.01
-		else:
-			bak(_yaw - r.x * fare, _pitch - r.y * fare)
+		bakis((e as InputEventMouseMotion).relative * fare)
 	elif e is InputEventMouseButton and e.pressed and incelenen:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_yakin = maxf(_yakin - 0.05, 0.36)

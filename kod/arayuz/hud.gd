@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Oyun içi ekran: bar, itibar, şüphe, cep, ipuçları, mesajlar ve şerefsizlik menüsü.
 
 var ege: Ege
+var dokunmatik := false
 var seref: SerefIsleri
 var bar: ProgressBar
 var bar_yazi: Label
@@ -146,7 +147,11 @@ func _alt() -> void:
 	alt_yazi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	alt_yazi.custom_minimum_size.x = 820
 	_yer(alt_yazi, 0.5, 1, 0, -58)
-	var t := Arac.tuslar(_kok, "E: İncele   G: Cebe at   Z: Şerefsizlik   X: Dağıt   B: Boya   J: Defter   L: Cep ve liste   H: İpucu", 15)
+	if dokunmatik:
+		alt_yazi.offset_top = -26.0
+		alt_yazi.offset_bottom = -26.0
+		alt_yazi.custom_minimum_size.x = 480
+	var t := Arac.tuslar(_kok, "" if dokunmatik else "E: İncele   G: Cebe at   Z: Şerefsizlik   X: Dağıt   B: Boya   J: Defter   L: Cep ve liste   H: İpucu", 15)
 	t.modulate.a = 0.85
 	_yer(t, 0.5, 1, 0, -10)
 	anons_kutu = Arac.panel(_kok, Color(0.91, 0.25, 0.23, 0.94), 12)
@@ -161,7 +166,7 @@ func yenile() -> void:
 	para_yazi.text = Veri.tl(Durum.para)
 	var s := "Cep: %d/%d   Ganimet: %s" % [Durum.cep_dolu_yer(), int(Veri.denge["cep_yeri"]), Veri.tl(Durum.ganimet())]
 	if Durum.etiketli_var():
-		s += "\nCepte alarm etiketi var! (T: sök)"
+		s += "\nCepte alarm etiketi var!" + ("" if dokunmatik else " (T: sök)")
 	if not Durum.sepet.is_empty():
 		s += "\nSepet: %d ürün, %s" % [Durum.sepet.size(), Veri.tl(Durum.sepet_toplami())]
 	if Durum.zarar > 0:
@@ -214,6 +219,9 @@ func _ipucu_yaz(t: String, asagi := false) -> void:
 	if t == _ipucu_metin:
 		return
 	_ipucu_metin = t
+	if dokunmatik:   # düğmeler ne yapılacağını zaten yazıyor, burada yalnızca hedefin adı kalsın
+		var p := Array(t.split("  ·  ")).filter(func(x: String) -> bool: return not (x.length() > 2 and x.substr(0, 3) in ["E: ", "Z: ", "X: ", "B: "]))
+		t = "" if asagi or ege.incelenen else ("Alt raf: Eğil" if ege.alt_raf_bekliyor() else "  ·  ".join(p))
 	ipucu.offset_top = 300.0 if asagi else 78.0
 	ipucu.offset_bottom = ipucu.offset_top
 	if asagi:   # inceleme ipuçları altta, menünün yolundan uzakta dursun
@@ -276,8 +284,15 @@ func menu_ac() -> void:
 		c.queue_free()
 	Arac.yazi(menu_liste, "Ne yapsak?", 20, Color("ff8fd0"))
 	for i in secenekler.size():
+		if dokunmatik:
+			var b := Arac.dugme(menu_liste, "%s%s" % [secenekler[i]["ad"], "  ★" if secenekler[i]["yeni"] else ""], menu_sec.bind(i), 17)
+			b.custom_minimum_size = Vector2(250, 0)
+			for s in ["normal", "hover", "pressed"]:
+				b.add_theme_stylebox_override(s, Arac.kutu(Color("5b2a6b") if s != "pressed" else Color("c2337a"), 8, 7))
+			b.focus_mode = Control.FOCUS_NONE
+			continue
 		Arac.yazi(menu_liste, "%d   %s%s" % [i + 1, secenekler[i]["ad"], "   ★" if secenekler[i]["yeni"] else ""], 18)
-	Arac.yazi(menu_liste, "Sayıya bas  ·  Z: kapat", 13, Color("b9a8c8"))
+	Arac.yazi(menu_liste, "Dokun, seç" if dokunmatik else "Sayıya bas  ·  Z: kapat", 13, Color("b9a8c8"))
 	menu.visible = true
 	menu.reset_size()
 	Ses.cal("open_001", null, -6.0)

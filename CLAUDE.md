@@ -45,6 +45,13 @@ testler/goruntu.sh <godot> <klasör> giris,meyve kasalar,kafe
 
 Ekran kartı olmayan makinede yazılımsal Vulkan (`mesa-vulkan-drivers`) gerekir. Yalnızca Compatibility modunda bakmak yanıltır: aynı ışık iki modda çok farklı görünür.
 
+## Telefon
+
+- Dokunmatik kontroller `kod/arayuz/dokunmatik.gd` içinde. Bilgisayarda denemek için oyunu `-- --dokunmatik` ile başlat.
+- Telefon Compatibility modunu ve Düşük kaliteyi kullanır. Işığı değiştirince iki modda da bak.
+- APK: `export_presets.cfg` içindeki "Android" ayarı. Android build-tools 36.1.0 ve bir imza dosyası gerekir. İmza dosyası depoya konmaz.
+- Hazır APK `indir` dalında durur, `main` dalına konmaz.
+
 ## Sıradaki işler
 
 `ILERLEME.md` içinde "kaldı" ve "yapılmadı" yazanlar. En çok katkı sağlayacak olanlar: sepet ve araba (Adım 16), görevler ve mini oyunlar (Adım 20), büyük vurgunlar (Adım 24).

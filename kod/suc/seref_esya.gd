@@ -336,16 +336,13 @@ func _karart() -> void:
 	Suc.karanlik_sure = sn
 	Ses.cal("switch_002", null, 6.0)
 	var o := s.market.ortam.environment
-	var eski := o.ambient_light_energy
 	o.ambient_light_energy = 0.09
 	for l in s.market.isiklar:
 		l.visible = false
 	_tepki(Vector3.ZERO, 60.0, ["Işıklar gitti!", "Kim söndürdü?", "Telefonumun ışığı nerede?"])
 	s.bekle(sn, func() -> void:
 		isik_kapali = false
-		o.ambient_light_energy = eski
-		for l in s.market.isiklar:
-			l.visible = true
+		SalonKurucu.kalite(s.market, int(Ayar.al("kalite")))
 		Ses.cal("switch_001", null, 4.0))
 
 

@@ -108,6 +108,7 @@ static func sus(m: Market, id: String, p: Vector3, yon: float, dz: float, kat: i
 		mm.set_instance_transform(i, yer[i])
 	var n := MultiMeshInstance3D.new()
 	n.multimesh = mm
+	n.visibility_range_end = 26.0
 	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ad in KASALI else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	m.add_child(n)
 	return n

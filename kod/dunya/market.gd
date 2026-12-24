@@ -24,6 +24,7 @@ var isiklar: Array[Light3D] = []
 var ortam: WorldEnvironment
 var gunes: DirectionalLight3D
 var yansima: ReflectionProbe
+var gunes_gucu := 1.0
 var _bolmeler: Array[Dictionary] = []
 
 

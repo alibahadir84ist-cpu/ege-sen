@@ -59,5 +59,7 @@ static func etiket(ata: Node3D, metin: String, konum: Vector3, donus: Vector3, b
 	l.rotation_degrees = donus
 	l.double_sided = false
 	l.alpha_cut = Label3D.ALPHA_CUT_OPAQUE_PREPASS
+	if boy * piksel < 0.09:   # küçük yazılar uzaktan okunmaz, çizilmesin
+		l.visibility_range_end = 11.0
 	ata.add_child(l)
 	return l
